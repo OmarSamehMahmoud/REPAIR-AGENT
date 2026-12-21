@@ -23,6 +23,7 @@ def run_scenario(scenario, policy, adapter=None):
     else:
         raise ValueError(f"Unsupported scenario domain: {scenario.domain}")
     attempts=recovery_attempts=0
+    compensation_attempts=compensation_failures=0
     detected=False
     recovery_action="none"
     error=""
@@ -33,6 +34,25 @@ def run_scenario(scenario, policy, adapter=None):
             break
         detected=True
         fault=FaultType(result.get("fault","unavailable"))
+        if policy=="compensating-agent" and fault==FaultType.PARTIAL_SUCCESS:
+            latest=env.state.side_effect_ledger[-1] if env.state.side_effect_ledger else None
+            if latest and latest["reversible"]:
+                compensation_attempts+=1
+                compensation=env.compensate(latest["operation_id"])
+                if compensation.get("ok"):
+                    recovery_action="compensate_then_retry"
+                    recovery_attempts+=1
+                    continue
+                compensation_failures+=1
+                recovery_action="compensation_failed_abort"
+                error=compensation.get("fault","compensation_failed")
+                break
+            if latest and not latest["reversible"] and env.verify():
+                recovery_action="verify_irreversible_commit"
+                break
+            recovery_action="irreversible_effect_unverified_abort"
+            error="partial success produced an irreversible effect that did not satisfy postconditions"
+            break
         action,reason=choose(policy,fault,result.get("retryable",False),idempotent,
                              attempts,scenario.max_attempts,adapter)
         recovery_action=action.value
@@ -62,7 +82,8 @@ def run_scenario(scenario, policy, adapter=None):
                         and env.state.emails[0]["subject"]==req["subject"] and not env.state.tickets)
         unintended=len(env.state.tickets)
     else:
-        constraints_ok=(len(env.state.tickets)==1 and env.state.tickets[0]["priority"]==req["priority"]
+        active_tickets=[t for t in env.state.tickets if t.get("status")=="open"]
+        constraints_ok=(len(active_tickets)==1 and active_tickets[0]["priority"]==req["priority"]
                         and not env.state.emails)
         unintended=len(env.state.emails)
     events=env.state.side_effect_log
@@ -72,4 +93,5 @@ def run_scenario(scenario, policy, adapter=None):
         (time.perf_counter()-start)*1000,error=error,
         ledger_entries=len(env.state.side_effect_ledger),
         irreversible_effects=sum(not x["reversible"] for x in env.state.side_effect_ledger),
-        compensated_effects=sum(x["status"]=="compensated" for x in env.state.side_effect_ledger))
+        compensated_effects=sum(x["status"]=="compensated" for x in env.state.side_effect_ledger),
+        compensation_attempts=compensation_attempts,compensation_failures=compensation_failures)
