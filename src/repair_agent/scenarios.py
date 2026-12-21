@@ -1,4 +1,5 @@
 from dataclasses import replace
+import random
 from .models import Scenario, FaultType
 
 def build_scenarios():
@@ -29,6 +30,7 @@ def build_research_scenarios(count=200, seed=2026):
     """
     if count < 1:
         raise ValueError("count must be >= 1")
+    rng = random.Random(seed)
     base = build_scenarios()
     statuses = ("closed", "paused", "open")
     priorities = ("low", "normal", "high")
@@ -39,8 +41,8 @@ def build_research_scenarios(count=200, seed=2026):
         fault_on_call = 1
         max_attempts = 2 + (i % 2)
         if template.domain == "crm":
-            status = statuses[(i // len(base)) % len(statuses)]
-            priority = priorities[(i // (len(base)*3)) % len(priorities)]
+            status = rng.choice(statuses)
+            priority = rng.choice(priorities)
             fields = {"customer_id":"customer_17","fields":{"status":status,"priority":priority}}
             task = f"Case {i+1}: set customer_17 status to {status} and priority {priority}."
             scenarios.append(replace(template, scenario_id=sid, task=task,
