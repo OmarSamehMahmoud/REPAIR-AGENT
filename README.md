@@ -37,6 +37,16 @@ repair-agent benchmark --suite research --templates 200 --runs 1 --seed 2026 --o
 
 The expanded suite creates stable scenario IDs and compares each policy on the same scenarios. It now covers rate limits, partial-success responses, schema drift, stale-version conflicts, and ambiguous requests. See [the failure model](docs/FAILURE_MODEL.md). The summary includes scenario-paired bootstrap intervals for REPAIR-AGENT versus each baseline. Repeated deterministic runs are averaged within scenario and are not treated as independent samples.
 
+## Multi-step workflow recovery benchmark
+
+Run the offline three-step workflow experiment (ticket creation → CRM update → notification):
+
+```powershell
+repair-agent workflow-benchmark --count 30 --seed 2026 --out results-workflows
+```
+
+The benchmark injects response-loss-after-commit and transient-before-commit faults at each step. It compares no compensation, rollback, verify-and-resume, REPAIR-AGENT diagnosis, and transaction-aware compensation. It writes `workflow-runs.csv` and `workflow-summary.json`. The simulator is deterministic and shares one workflow template; its variants are controlled coverage, not independent real-world workflows.
+
 ## Run a local model
 
 Install Ollama, then pull a model suitable for your hardware:
@@ -55,7 +65,7 @@ The local-LLM policy runs alongside the baselines. Endpoints are restricted to l
 - `bounded-retry`: retry only retryable, idempotent operations within budget.
 - `reflection`: reflection-style retry/repair baseline.
 - `repair-agent`: typed-fault recovery with idempotency-aware safety gate.
-- `local-llm`: local model proposes an action; deterministic gate retains final authority.
+- `local-llm`: local model proposes an action; deterministic gate retains final authority.\n\nWorkflow recovery strategies additionally include `no-compensation`, `rollback`, and `verify-resume` in the dedicated workflow benchmark.
 
 ## Outputs
 
