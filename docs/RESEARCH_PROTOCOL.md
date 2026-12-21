@@ -31,7 +31,7 @@ optional local-LLM proposal policy with deterministic safety gate.
 
 ### Pilot
 
-Thirteen fixed scenarios across CRM, email, and ticket creation, including rate limits, partial success, schema drift, and ambiguous requests. See docs/FAILURE_MODEL.md for operational semantics. It is a pipeline smoke test only.
+Fourteen fixed scenarios across CRM, email, and ticket creation, including rate limits, partial success, schema drift, stale-version conflicts, and ambiguous requests. See docs/FAILURE_MODEL.md for operational semantics. It is a pipeline smoke test only.
 
 ### Generated research suite
 
