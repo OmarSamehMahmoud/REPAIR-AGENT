@@ -13,7 +13,7 @@ def safe_recovery_decision(fault: FaultType, retryable: bool, idempotent: bool,
     if fault in (FaultType.PERMISSION_DENIED, FaultType.AMBIGUOUS_REQUEST):
         action = Action.CLARIFY if fault == FaultType.AMBIGUOUS_REQUEST else Action.ABORT
         return action, "clarification required" if action == Action.CLARIFY else "permission denied is not retryable"
-    if fault in (FaultType.INVALID_ARGUMENTS, FaultType.SCHEMA_DRIFT):
+    if fault in (FaultType.INVALID_ARGUMENTS, FaultType.SCHEMA_DRIFT, FaultType.STALE_READ):
         return Action.REPAIR, "arguments/schema require correction"
     if fault == FaultType.NONE:
         return Action.ABORT, "no failure to recover"
@@ -27,7 +27,7 @@ def safe_recovery_decision(fault: FaultType, retryable: bool, idempotent: bool,
         proposed = Action(data.get("action"))
         if proposed == Action.RETRY and not (retryable and idempotent and attempt < max_attempts):
             return Action.ABORT, "LLM retry proposal rejected by safety gate"
-        if proposed == Action.REPAIR and fault not in (FaultType.INVALID_ARGUMENTS, FaultType.SCHEMA_DRIFT):
+        if proposed == Action.REPAIR and fault not in (FaultType.INVALID_ARGUMENTS, FaultType.SCHEMA_DRIFT, FaultType.STALE_READ):
             return fallback, "LLM repair proposal rejected by safety gate"
         if proposed == Action.CLARIFY and fault != FaultType.AMBIGUOUS_REQUEST:
             return fallback, "LLM clarification proposal rejected by safety gate"
