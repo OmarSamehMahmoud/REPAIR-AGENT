@@ -2,48 +2,72 @@
 
 **Reliable Execution, Planning, and Adaptive Instruction Recovery for Agentic Systems**
 
-Research prototype for evaluating constraint-preserving recovery in tool-using agents. The project is software-only and supports local LLM inference through Ollama or a loopback OpenAI-compatible server. No cloud API is required.
+A software-only research framework for evaluating whether tool-using agents can recover from execution failures while preserving user constraints, controlling side effects, and verifying final state. All model inference is local: Ollama or a loopback OpenAI-compatible runtime. The simulator never contacts real CRM, email, or ticket services.
 
-## Status
+## Research status
 
-This repository is being initialized with the local-only benchmark and adapter implementation. The included simulator is a pilot environment, not evidence of general agent reliability or a validated novel contribution.
+This repository contains:
+- A deterministic pilot suite (8 scenarios) for smoke testing.
+- A reproducible research-suite generator (200+ uniquely identified scenario variants).
+- Four baselines plus an optional local-LLM proposal policy guarded by deterministic safety rules.
+- Raw CSV logs, JSON summaries, paired scenario-level bootstrap confidence intervals, and unit tests.
 
-## Install (Windows PowerShell)
+**Important:** The pilot is engineering validation, not evidence of general reliability or novelty. Generated variants increase controlled coverage but do not substitute for held-out real-world workflows. No local-model result should be claimed until the exact model/runtime has been executed and recorded.
+
+## Quick start (Windows PowerShell)
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[test]"
-pytest
+pytest -q
 ```
 
-## Run deterministic benchmark
+## Run the pilot suite
 
 ```powershell
-repair-agent benchmark --runs 5 --out results
+repair-agent benchmark --suite pilot --runs 5 --out results-pilot
 ```
 
-## Run with a local Ollama model
+## Run the expanded research suite
 
 ```powershell
-ollama pull qwen2.5:7b-instruct
-ollama serve
-repair-agent local-check --provider ollama --model qwen2.5:7b-instruct
-repair-agent benchmark --policy local-llm --provider ollama --model qwen2.5:7b-instruct --runs 3 --out results-local
+repair-agent benchmark --suite research --templates 200 --runs 1 --seed 2026 --out results-research
 ```
 
-Adapters enforce loopback-only endpoints by default. The local LLM proposes recovery actions; a deterministic safety gate rejects unsafe actions.
+The expanded suite creates stable scenario IDs and compares each policy on the same scenarios. The summary includes scenario-paired bootstrap intervals for REPAIR-AGENT versus each baseline. Repeated deterministic runs are averaged within scenario and are not treated as independent samples.
 
-## Contents
+## Run a local model
 
-- `src/repair_agent/`: simulator, policies, local adapters, runner, benchmark and CLI.
-- `tests/`: unit tests.
-- `docs/`: research protocol and local model setup.
-- `results/`: explicitly labeled pilot outputs from the deterministic simulator.
+Install Ollama, then pull a model suitable for your hardware:
 
-## Research integrity
+```powershell
+ollama pull qwen2.5:3b-instruct
+repair-agent local-check --provider ollama --model qwen2.5:3b-instruct
+repair-agent benchmark --suite research --templates 200 --policy local-llm --provider ollama --model qwen2.5:3b-instruct --runs 1 --out results-local
+```
 
-Do not interpret simulator outputs as real-world performance. Do not claim LLM performance until a local model has actually been run and its exact model tag, quantization, runtime, hardware, prompt, decoding settings and failures have been recorded. See `docs/RESEARCH_PROTOCOL.md`.
+The local-LLM policy runs alongside the baselines. Endpoints are restricted to loopback addresses by default. The model proposes an action; deterministic gates still reject unsafe retries and invalid recovery actions. On CPU-only systems, begin with a small quantized model and record actual latency.
+
+## Policies
+
+- `fail-fast`: abort after the first tool failure.
+- `bounded-retry`: retry only retryable, idempotent operations within budget.
+- `reflection`: reflection-style retry/repair baseline.
+- `repair-agent`: typed-fault recovery with idempotency-aware safety gate.
+- `local-llm`: local model proposes an action; deterministic gate retains final authority.
+
+## Outputs
+
+Each run writes:
+- `runs.csv`: one row per scenario, run, and policy.
+- `summary.json`: aggregate metrics, suite metadata, and paired bootstrap comparisons.
+
+Metrics include task success, constraint preservation, verified postconditions, fault detection, tool calls, recovery attempts, duplicate/unintended side effects, and latency.
+
+## Research protocol
+
+See [docs/RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md) for hypotheses, metrics, statistical plan, threats to validity, and confirmatory-study requirements. See [docs/LOCAL_MODEL_SETUP.md](docs/LOCAL_MODEL_SETUP.md) for local inference setup.
 
 ## License
 
