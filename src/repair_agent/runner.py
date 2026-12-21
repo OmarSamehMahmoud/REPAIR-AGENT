@@ -9,7 +9,7 @@ def run_scenario(scenario, policy, adapter=None):
     req=scenario.required_fields
     if scenario.domain=="crm":
         tool="update_crm"
-        args={"customer_id":req.get("customer_id","customer_17"),**req.get("fields",{})}
+        args={"customer_id":req.get("customer_id","customer_17"),**req.get("fields",{}),"expected_version":1}
         idempotent=True
     elif scenario.domain=="email":
         tool="send_email"
@@ -40,8 +40,10 @@ def run_scenario(scenario, policy, adapter=None):
             error=reason
             break
         recovery_attempts+=1
-        if action==Action.REPAIR and fault in (FaultType.INVALID_ARGUMENTS,FaultType.SCHEMA_DRIFT):
+        if action==Action.REPAIR and fault in (FaultType.INVALID_ARGUMENTS,FaultType.SCHEMA_DRIFT,FaultType.STALE_READ):
             args=dict(args)
+            if fault==FaultType.STALE_READ:
+                args["expected_version"]=result["current_version"]
             if scenario.domain=="ticket":
                 args["priority"]=req["priority"]
             else:
