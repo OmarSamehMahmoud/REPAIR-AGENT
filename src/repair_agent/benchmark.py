@@ -2,7 +2,7 @@ import csv, json, statistics
 from pathlib import Path
 from .scenarios import build_scenarios, build_research_scenarios
 from .runner import run_scenario
-from .analysis import paired_bootstrap
+from .analysis import paired_bootstrap, paired_metric_bootstrap
 
 POLICIES = ("fail-fast","bounded-retry","reflection","repair-agent","compensating-agent")
 
@@ -53,10 +53,20 @@ def run_benchmark(runs=1,out="results",policies=None,adapter=None,include_local_
     if "repair-agent" in selected:
         for baseline in ("fail-fast","bounded-retry","reflection","compensating-agent"):
             if baseline in selected:
-                comparisons[f"repair-agent_vs_{baseline}"]=paired_bootstrap(
+                comparisons[f"repair-agent_vs_{baseline}"]={
+                    metric: paired_metric_bootstrap(baseline_rows["repair-agent"],baseline_rows[baseline],
+                                                     metric,seed=seed)
+                    for metric in ("success","constraints_preserved","tool_calls",
+                                   "unintended_side_effects","duplicate_side_effects")}
+                comparisons[f"repair-agent_vs_{baseline}"]["task_success"] = paired_bootstrap(
                     baseline_rows["repair-agent"],baseline_rows[baseline],seed=seed)
     if "compensating-agent" in selected and "repair-agent" in selected:
-        comparisons["compensating-agent_vs_repair-agent"]=paired_bootstrap(
+        comparisons["compensating-agent_vs_repair-agent"]={
+            metric: paired_metric_bootstrap(baseline_rows["compensating-agent"],baseline_rows["repair-agent"],
+                                             metric,seed=seed)
+            for metric in ("success","constraints_preserved","tool_calls",
+                           "unintended_side_effects","duplicate_side_effects")}
+        comparisons["compensating-agent_vs_repair-agent"]["task_success"] = paired_bootstrap(
             baseline_rows["compensating-agent"],baseline_rows["repair-agent"],seed=seed)
     payload={"metadata":{"suite":suite,"scenario_count":len(scenarios),"runs_per_scenario":runs,
               "rows_per_policy":len(scenarios)*runs,"seed":seed,
