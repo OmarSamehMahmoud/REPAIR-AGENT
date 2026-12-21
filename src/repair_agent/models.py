@@ -53,6 +53,8 @@ class RunResult:
     ledger_entries: int = 0
     irreversible_effects: int = 0
     compensated_effects: int = 0
+    compensation_attempts: int = 0
+    compensation_failures: int = 0
 
     def to_dict(self):
         return asdict(self)
