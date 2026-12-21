@@ -75,6 +75,16 @@ def test_schema_drift_uses_repair():
     scenario=next(s for s in build_scenarios() if s.scenario_id=="crm-schema-drift")
     result=run_scenario(scenario,"repair-agent")
     assert result.success and result.recovery_action=="repair"
+    from repair_agent.environment import SimulatedEnvironment
+    env=SimulatedEnvironment(scenario)
+    first={"customer_id":"customer_17","status":"closed","priority":"low","expected_version":1}
+    failure=env.execute("update_crm",first)
+    assert failure["fault"]=="schema_drift"
+    assert failure["field_map"]=={"priority":"urgency"}
+    repaired={k:v for k,v in first.items() if k!="priority"}
+    repaired["urgency"]="low"
+    assert env.execute("update_crm",repaired)["ok"]
+    assert env.state.crm["customer_17"]["priority"]=="low"
 
 def test_fail_fast_stops_after_first_failure():
     scenario=next(s for s in build_scenarios() if s.scenario_id=="crm-transient")
