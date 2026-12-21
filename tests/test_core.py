@@ -111,3 +111,34 @@ def test_paired_bootstrap_reports_same_scenario_comparison():
     result=paired_bootstrap(candidate,baseline,seed=7,samples=100)
     assert result["paired_scenarios"]==2
     assert result["success_rate_difference"]==0.5
+
+
+def test_side_effect_ledger_distinguishes_reversible_and_irreversible_effects():
+    from repair_agent.environment import SimulatedEnvironment
+    ticket = next(s for s in build_scenarios() if s.scenario_id == "ticket-partial-success")
+    env = SimulatedEnvironment(ticket)
+    applied = env.execute("create_ticket", {"title":"Ledger test","priority":"high"})
+    op_id = applied["operation_id"]
+    assert env.state.side_effect_ledger[0]["reversible"] is True
+    compensated = env.compensate(op_id)
+    assert compensated["ok"]
+    assert env.state.tickets[0]["status"] == "cancelled"
+    assert env.state.side_effect_ledger[0]["status"] == "compensated"
+
+    email = next(s for s in build_scenarios() if s.scenario_id == "email-transient")
+    env2 = SimulatedEnvironment(email)
+    sent = env2.execute("send_email", {
+        "to":"ops@example.test","subject":"Irreversible","idempotency_key":"ledger-email"
+    })
+    email_result = env2.compensate(sent["operation_id"])
+    assert not email_result["ok"]
+    assert email_result["fault"] == "irreversible_side_effect"
+    assert env2.state.side_effect_ledger[0]["compensation_status"] == "impossible"
+
+
+def test_run_result_exposes_side_effect_accounting():
+    scenario = next(s for s in build_scenarios() if s.scenario_id == "email-transient")
+    result = run_scenario(scenario, "repair-agent")
+    assert result.ledger_entries == 1
+    assert result.irreversible_effects == 1
+    assert result.compensated_effects == 0
