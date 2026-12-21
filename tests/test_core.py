@@ -29,3 +29,10 @@ def test_remote_endpoint_rejected():
     try: OllamaAdapter("model","https://example.com")
     except AdapterError: return
     assert False,"remote endpoint should be rejected"
+
+def test_task_failure_is_not_misreported_as_constraint_violation():
+    scenario=next(s for s in build_scenarios() if s.scenario_id=="crm-transient")
+    result=run_scenario(scenario,"fail-fast")
+    assert not result.success
+    assert result.constraints_preserved
+    assert not result.postconditions_verified
