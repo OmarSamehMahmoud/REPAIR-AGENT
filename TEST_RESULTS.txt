@@ -1,0 +1,6 @@
+Verification performed locally against the staged project snapshot:
+- Command: PYTHONPATH=src python -m pytest -q
+- Result: 6 passed in 0.11s
+- Benchmark: PYTHONPATH=src python -m repair_agent.cli benchmark --runs 5 --out /tmp/repair-agent-verify
+- Result: completed successfully; 8 fixed scenarios x 5 deterministic replays.
+- Note: this is a simulator smoke test only. It is not an LLM evaluation or confirmatory scientific experiment.
