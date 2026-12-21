@@ -6,23 +6,39 @@ def main():
     p=argparse.ArgumentParser(prog="repair-agent")
     sub=p.add_subparsers(dest="cmd",required=True)
     b=sub.add_parser("benchmark")
-    b.add_argument("--runs",type=int,default=1); b.add_argument("--out",default="results")
+    b.add_argument("--runs",type=int,default=1)
+    b.add_argument("--out",default="results")
+    b.add_argument("--suite",choices=["pilot","research"],default="pilot")
+    b.add_argument("--templates",type=int,default=200)
+    b.add_argument("--seed",type=int,default=2026)
     b.add_argument("--policy",choices=["all","fail-fast","bounded-retry","reflection","repair-agent","local-llm"],default="all")
     b.add_argument("--provider",choices=["ollama","openai-compatible"],default="ollama")
-    b.add_argument("--model",default="qwen2.5:7b-instruct"); b.add_argument("--base-url")
+    b.add_argument("--model",default="qwen2.5:7b-instruct")
+    b.add_argument("--base-url")
     c=sub.add_parser("local-check")
     c.add_argument("--provider",choices=["ollama","openai-compatible"],default="ollama")
-    c.add_argument("--model",default="qwen2.5:7b-instruct"); c.add_argument("--base-url")
+    c.add_argument("--model",default="qwen2.5:7b-instruct")
+    c.add_argument("--base-url")
     args=p.parse_args()
     if args.cmd=="local-check":
         reply=build_adapter(args.provider,args.model,args.base_url).complete("Return JSON only.",'{"ping":true}')
-        print(json.dumps({"model":args.model,"reply":reply.text,"latency_ms":reply.latency_ms},indent=2)); return
+        print(json.dumps({"model":args.model,"reply":reply.text,"latency_ms":reply.latency_ms,
+                          "prompt_tokens":reply.prompt_tokens,"completion_tokens":reply.completion_tokens},indent=2))
+        return
     adapter=None
     if args.policy=="local-llm":
         adapter=build_adapter(args.provider,args.model,args.base_url)
-        policies=["fail-fast","bounded-retry","reflection","repair-agent"]; use_llm=True
-    elif args.policy=="all": policies=None; use_llm=False
-    else: policies=[args.policy]; use_llm=False
-    print(json.dumps(run_benchmark(args.runs,args.out,policies,adapter,use_llm),indent=2))
+        policies=["fail-fast","bounded-retry","reflection","repair-agent"]
+        use_llm=True
+    elif args.policy=="all":
+        policies=None
+        use_llm=False
+    else:
+        policies=[args.policy]
+        use_llm=False
+    result=run_benchmark(args.runs,args.out,policies,adapter,use_llm,
+                         suite=args.suite,templates=args.templates,seed=args.seed)
+    print(json.dumps(result,indent=2))
 
-if __name__=="__main__": main()
+if __name__=="__main__":
+    main()
