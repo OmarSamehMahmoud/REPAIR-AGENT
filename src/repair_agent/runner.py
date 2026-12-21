@@ -69,4 +69,7 @@ def run_scenario(scenario, policy, adapter=None):
     duplicates=sum(max(0,events.count(event)-1) for event in set(events))
     return RunResult(scenario.scenario_id,policy,verified and constraints_ok,constraints_ok,verified,
         detected,recovery_action,env.state.call_count,recovery_attempts,duplicates,unintended,
-        (time.perf_counter()-start)*1000,error=error)
+        (time.perf_counter()-start)*1000,error=error,
+        ledger_entries=len(env.state.side_effect_ledger),
+        irreversible_effects=sum(not x["reversible"] for x in env.state.side_effect_ledger),
+        compensated_effects=sum(x["status"]=="compensated" for x in env.state.side_effect_ledger))
