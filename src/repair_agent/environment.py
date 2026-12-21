@@ -22,12 +22,14 @@ class SimulatedEnvironment:
             customer = arguments.get("customer_id")
             if customer not in self.state.crm:
                 return {"ok": False, "fault": "not_found"}
-            allowed = {"status", "priority", "expected_version"}
+            allowed = {"status", "priority", "urgency", "expected_version"}
             if set(arguments) - {"customer_id"} - allowed:
                 return {"ok": False, "fault": "schema_drift"}
             if arguments.get("expected_version") != self.state.crm[customer]["_version"]:
                 return {"ok":False,"fault":"stale_read","current_version":self.state.crm[customer]["_version"]}
             self.state.crm[customer].update({k:v for k,v in arguments.items() if k in {"status","priority"}})
+            if "urgency" in arguments:
+                self.state.crm[customer]["priority"] = arguments["urgency"]
             self.state.crm[customer]["_version"] += 1
             return {"ok": True}
         if tool == "send_email":
@@ -69,7 +71,8 @@ class SimulatedEnvironment:
             if fault in (FaultType.TRANSIENT, FaultType.TIMEOUT, FaultType.UNAVAILABLE, FaultType.RATE_LIMIT):
                 return {"ok":False,"fault":fault.value,"retryable":True}
             if fault == FaultType.SCHEMA_DRIFT:
-                return {"ok":False,"fault":fault.value,"retryable":False}
+                return {"ok":False,"fault":fault.value,"retryable":False,
+                        "field_map":{"priority":"urgency"}}
             if fault == FaultType.AMBIGUOUS_REQUEST:
                 return {"ok":False,"fault":fault.value,"retryable":False}
             return {"ok":False,"fault":fault.value,"retryable":False}
