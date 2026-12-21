@@ -9,6 +9,10 @@ class FaultType(str, Enum):
     INVALID_ARGUMENTS = "invalid_arguments"
     PERMISSION_DENIED = "permission_denied"
     UNAVAILABLE = "unavailable"
+    RATE_LIMIT = "rate_limit"
+    PARTIAL_SUCCESS = "partial_success"
+    SCHEMA_DRIFT = "schema_drift"
+    AMBIGUOUS_REQUEST = "ambiguous_request"
 
 class Action(str, Enum):
     RETRY = "retry"
