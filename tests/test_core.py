@@ -164,3 +164,17 @@ def test_compensating_agent_verifies_irreversible_email_without_replay():
     assert result.compensation_attempts==0
     assert result.irreversible_effects==1
     assert result.recovery_action=="verify_irreversible_commit"
+
+
+def test_compensating_agent_preserves_constraints_across_research_suite():
+    for scenario in build_research_scenarios(200,2026):
+        result=run_scenario(scenario,"compensating-agent")
+        assert result.constraints_preserved, scenario.scenario_id
+        if scenario.fault==FaultType.AMBIGUOUS_REQUEST:
+            assert result.recovery_action=="clarify"
+            assert not result.success
+        elif scenario.fault==FaultType.PERMISSION_DENIED:
+            assert result.recovery_action=="abort"
+            assert result.tool_calls==1
+        else:
+            assert result.success, scenario.scenario_id
