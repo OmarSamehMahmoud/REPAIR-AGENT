@@ -1,0 +1,17 @@
+# Extended failure and side-effect model
+
+The simulator now includes additional controlled fault classes:
+
+- **Rate limit:** retryable response; recovery remains bounded and idempotency-aware.
+- **Partial success:** the tool applies its mutation but returns a failure response. The controller must inspect final state before deciding whether another attempt is safe.
+- **Schema drift:** injected tool-contract mismatch; the recovery policy may repair arguments.
+- **Ambiguous request:** the controller must ask for clarification rather than guess or mutate state.
+
+The partial-success cases deliberately contrast an idempotent email operation (stable idempotency key)
+with a non-idempotent ticket creation. The deterministic REPAIR-AGENT controller retries the former
+only when protected by the key and aborts the latter, then verifies the already-applied side effect.
+The reflection baseline is intentionally less conservative and can create a duplicate ticket.
+
+These are simulator abstractions, not measurements from production APIs. Stale-read/version-conflict
+workflows and irreversible multi-step transactions remain future extensions; they are not claimed
+as implemented by this release.
