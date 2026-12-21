@@ -93,3 +93,28 @@ not equivalent to independent real-world workflows. Tool semantics and fault dis
 not represent production systems. Local model results depend on model version, quantization,
 runtime, prompt, and hardware. Do not claim general reliability, statistical significance, or
 novelty from pilot or generated-suite results alone.
+
+
+## Multi-step workflow recovery ablation
+
+The dedicated `workflow-benchmark` simulates a dependent three-step workflow:
+ticket creation, CRM state update, then notification email. Fault injection occurs at
+each step and covers (a) response loss after a committed mutation and (b) transient
+failure before commit. The compared strategies are no-compensation/blind retry,
+rollback where supported, verify-and-resume, typed REPAIR-AGENT diagnosis, and
+transaction-aware compensating-agent recovery.
+
+The workflow output records raw per-scenario/per-strategy rows and aggregate metrics:
+task recovery success, final-state consistency, constraint preservation, tool calls,
+latency, duplicate effects, irreversible effects, compensation attempts, and
+compensation overhead. The email side effect is irreversible; safe strategies verify
+delivery before resuming rather than replaying it. Ticket and CRM mutations are
+simulator-compensable. These are explicit simulator semantics, not claims about
+real-world API transaction guarantees.
+
+The default workflow benchmark has 180 scenario variants (30 variants for each of
+six fault-position/fault-kind combinations), all sharing the same workflow template.
+Results are paired by scenario ID and deterministic. They must not be described as
+independent real-world workflows or as evidence of external validity. A future
+confirmatory study should add held-out workflow graphs, multiple dependency shapes,
+fault cascades, and independent stochastic environments.
