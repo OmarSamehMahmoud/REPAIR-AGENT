@@ -4,7 +4,7 @@ from .models import Scenario, FaultType
 
 @dataclass
 class ToolState:
-    crm: dict[str, Any] = field(default_factory=lambda: {"customer_17": {"status": "open", "priority": "normal"}})
+    crm: dict[str, Any] = field(default_factory=lambda: {"customer_17": {"status": "open", "priority": "normal", "_version": 1}})
     emails: list[dict[str, Any]] = field(default_factory=list)
     tickets: list[dict[str, Any]] = field(default_factory=list)
     call_count: int = 0
@@ -22,10 +22,13 @@ class SimulatedEnvironment:
             customer = arguments.get("customer_id")
             if customer not in self.state.crm:
                 return {"ok": False, "fault": "not_found"}
-            allowed = {"status", "priority"}
+            allowed = {"status", "priority", "expected_version"}
             if set(arguments) - {"customer_id"} - allowed:
                 return {"ok": False, "fault": "schema_drift"}
-            self.state.crm[customer].update({k:v for k,v in arguments.items() if k in allowed})
+            if arguments.get("expected_version") != self.state.crm[customer]["_version"]:
+                return {"ok":False,"fault":"stale_read","current_version":self.state.crm[customer]["_version"]}
+            self.state.crm[customer].update({k:v for k,v in arguments.items() if k in {"status","priority"}})
+            self.state.crm[customer]["_version"] += 1
             return {"ok": True}
         if tool == "send_email":
             key = arguments.get("idempotency_key")
@@ -49,6 +52,12 @@ class SimulatedEnvironment:
         if inject:
             self._fault_fired = True
             fault = self.scenario.fault
+            if fault == FaultType.STALE_READ:
+                record = self.state.crm.get("customer_17")
+                if record is None:
+                    return {"ok":False,"fault":"not_found"}
+                record["_version"] += 1
+                return {"ok":False,"fault":fault.value,"retryable":False,"current_version":record["_version"]}
             if fault == FaultType.PARTIAL_SUCCESS:
                 applied = self._apply(tool, arguments)
                 self.trace.append({"tool":tool,"arguments":arguments.copy(),"ok":False,
