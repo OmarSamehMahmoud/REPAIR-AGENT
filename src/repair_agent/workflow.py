@@ -49,7 +49,7 @@ class WorkflowEnvironment:
     """Small stateful simulator with explicit side-effect and compensation ledger."""
     def __init__(self, scenario):
         self.scenario = scenario
-        self.state = {"ticket": None, "crm_status": "open", "email_count": 0}
+        self.state = {"tickets": [], "crm_status": "open", "email_count": 0}
         self.ledger = []
         self.calls = 0
         self.fired = False
@@ -58,7 +58,7 @@ class WorkflowEnvironment:
     def _apply(self, step):
         self.calls += 1
         if step == "create_ticket":
-            self.state["ticket"] = {"id": f"T-{len(self.ledger)+1}", "status": "open"}
+            self.state["tickets"].append({"id": f"T-{len(self.ledger)+1}", "status": "open"})
             reversible = True
         elif step == "update_crm":
             self.state["crm_status"] = "closed"
@@ -89,7 +89,7 @@ class WorkflowEnvironment:
 
     def verify_step(self, step):
         if step == "create_ticket":
-            return self.state["ticket"] is not None and self.state["ticket"]["status"] == "open"
+            return any(t["status"] == "open" for t in self.state["tickets"])
         if step == "update_crm":
             return self.state["crm_status"] == "closed"
         return self.state["email_count"] >= 1
@@ -100,22 +100,24 @@ class WorkflowEnvironment:
         if entry is None or not entry["reversible"]:
             return False
         if step == "create_ticket":
-            self.state["ticket"]["status"] = "cancelled"
+            ticket = next((t for t in reversed(self.state["tickets"]) if t["status"] == "open"), None)
+            if ticket is None:
+                return False
+            ticket["status"] = "cancelled"
         elif step == "update_crm":
             self.state["crm_status"] = "open"
         entry["active"] = False
         return True
 
     def consistent(self):
-        return (self.state["ticket"] is not None
-                and self.state["ticket"]["status"] == "open"
+        return (sum(t["status"] == "open" for t in self.state["tickets"]) == 1
                 and self.state["crm_status"] == "closed"
                 and self.state["email_count"] == 1)
 
     def constraints(self):
         return (self.state["email_count"] <= 1
-                and (self.state["ticket"] is None
-                     or self.state["ticket"]["status"] in ("open", "cancelled")))
+                and all(t["status"] in ("open", "cancelled") for t in self.state["tickets"])
+                and sum(t["status"] == "open" for t in self.state["tickets"]) <= 1)
 
 
 def run_workflow(scenario, strategy):
@@ -221,7 +223,8 @@ def run_workflow(scenario, strategy):
 
     consistent = env.consistent()
     constraints = env.constraints()
-    duplicates = max(0, env.state["email_count"] - 1)
+    duplicates = (max(0, env.state["email_count"] - 1)
+                  + max(0, sum(t["status"] == "open" for t in env.state["tickets"]) - 1))
     # A successful run must finish all steps and satisfy both final-state predicates.
     success = consistent and constraints and len(completed) == len(STEPS)
     return WorkflowResult(
