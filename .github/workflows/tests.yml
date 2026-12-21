@@ -21,3 +21,4 @@ jobs:
       - run: pytest -q
       - run: repair-agent benchmark --suite pilot --runs 1 --out .test-results
       - run: repair-agent benchmark --suite research --templates 24 --runs 1 --seed 2026 --out .test-results-research
+      - run: python -c "from repair_agent.scenarios import build_scenarios; assert len(build_scenarios()) == 14"
