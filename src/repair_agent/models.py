@@ -13,6 +13,7 @@ class FaultType(str, Enum):
     PARTIAL_SUCCESS = "partial_success"
     SCHEMA_DRIFT = "schema_drift"
     AMBIGUOUS_REQUEST = "ambiguous_request"
+    STALE_READ = "stale_read"
 
 class Action(str, Enum):
     RETRY = "retry"
