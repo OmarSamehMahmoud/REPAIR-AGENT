@@ -1,0 +1,50 @@
+from dataclasses import dataclass, asdict
+from enum import Enum
+from typing import Any
+
+class FaultType(str, Enum):
+    NONE = "none"
+    TRANSIENT = "transient"
+    TIMEOUT = "timeout"
+    INVALID_ARGUMENTS = "invalid_arguments"
+    PERMISSION_DENIED = "permission_denied"
+    UNAVAILABLE = "unavailable"
+
+class Action(str, Enum):
+    RETRY = "retry"
+    REPAIR = "repair"
+    ABORT = "abort"
+    CLARIFY = "clarify"
+
+@dataclass(frozen=True)
+class Scenario:
+    scenario_id: str
+    domain: str
+    task: str
+    required_fields: dict[str, Any]
+    constraints: tuple[str, ...]
+    fault: FaultType = FaultType.NONE
+    fault_on_call: int = 1
+    max_attempts: int = 2
+    side_effect_tool: bool = False
+
+@dataclass
+class RunResult:
+    scenario_id: str
+    policy: str
+    success: bool
+    constraints_preserved: bool
+    postconditions_verified: bool
+    fault_detected: bool
+    recovery_action: str
+    tool_calls: int
+    recovery_attempts: int
+    duplicate_side_effects: int
+    unintended_side_effects: int
+    latency_ms: float
+    prompt_tokens_est: int = 0
+    completion_tokens_est: int = 0
+    error: str = ""
+
+    def to_dict(self):
+        return asdict(self)
