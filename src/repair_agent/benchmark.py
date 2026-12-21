@@ -18,6 +18,9 @@ def summarize(rows):
         "mean_recovery_attempts":statistics.mean(r.recovery_attempts for r in rows) if n else 0,
         "duplicate_side_effects":sum(r.duplicate_side_effects for r in rows),
         "unintended_side_effects":sum(r.unintended_side_effects for r in rows),
+        "mean_ledger_entries":statistics.mean(r.ledger_entries for r in rows) if n else 0,
+        "irreversible_effects":sum(r.irreversible_effects for r in rows),
+        "compensated_effects":sum(r.compensated_effects for r in rows),
         "mean_latency_ms":statistics.mean(r.latency_ms for r in rows) if n else 0}
 
 class _Row:
