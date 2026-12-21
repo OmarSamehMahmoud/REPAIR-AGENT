@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 jobs:
   pytest:
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
