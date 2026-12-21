@@ -66,9 +66,13 @@ Report absolute paired success-rate differences and 95% paired bootstrap confide
 The implementation averages repeated runs within each scenario before resampling scenario IDs;
 this prevents deterministic replays from being counted as independent scenarios. Add McNemar
 tests for confirmatory paired binary comparisons and Holm correction when multiple hypotheses
-are tested. For continuous metrics, use paired scenario-level bootstrap intervals.
+are tested. For operational metrics, use paired scenario-level bootstrap intervals for constraint
+preservation, tool-call cost, unintended side effects, and duplicate side effects. Boolean
+metrics are encoded as 0/1 and interpreted as absolute rate differences; count metrics are
+reported as candidate-minus-baseline differences.
 
-The current bootstrap output is descriptive and does not itself establish significance.
+The paired bootstrap now reports descriptive intervals for task success and operational
+metrics. These intervals are exploratory and do not themselves establish significance.
 The present implementation does not calculate McNemar p-values or Holm-adjusted inference.
 The compensating-agent ablation attempts simulator-supported compensation for reversible
 partial commits before retrying. For irreversible effects, it verifies the committed state
