@@ -12,7 +12,7 @@ def choose(policy, fault, retryable, idempotent, attempt, max_attempts, adapter=
         if attempt < max_attempts and fault != FaultType.PERMISSION_DENIED:
             return (Action.REPAIR if fault == FaultType.INVALID_ARGUMENTS else Action.RETRY), "reflection-style baseline"
         return Action.ABORT, "reflection budget exhausted"
-    if policy in ("repair-agent", "local-llm"):
+    if policy in ("repair-agent", "compensating-agent", "local-llm"):
         return safe_recovery_decision(fault, retryable, idempotent, attempt, max_attempts,
                                       adapter if policy == "local-llm" else None)
     raise ValueError(f"Unknown policy: {policy}")
