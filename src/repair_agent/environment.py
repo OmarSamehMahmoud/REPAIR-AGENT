@@ -132,5 +132,5 @@ class SimulatedEnvironment:
         if self.scenario.domain == "email":
             return any(e.get("to")==req.get("to") and e.get("subject")==req.get("subject") for e in self.state.emails)
         if self.scenario.domain == "ticket":
-            return any(t.get("title")==req.get("title") and t.get("priority")==req.get("priority") for t in self.state.tickets)
+            return any(t.get("title")==req.get("title") and t.get("priority")==req.get("priority") and t.get("status")=="open" for t in self.state.tickets)
         return False
