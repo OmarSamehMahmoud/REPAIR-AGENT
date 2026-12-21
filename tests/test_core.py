@@ -29,7 +29,8 @@ def test_research_variants_use_scenario_arguments():
     for scenario in scenarios:
         result=run_scenario(scenario,"repair-agent")
         if scenario.fault == FaultType.PERMISSION_DENIED:
-            assert not result.success
+            assert result.recovery_action == "abort"
+            assert result.tool_calls == 1
             assert result.constraints_preserved
         else:
             assert result.success
