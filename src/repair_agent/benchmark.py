@@ -51,10 +51,13 @@ def run_benchmark(runs=1,out="results",policies=None,adapter=None,include_local_
     comparisons={}
     baseline_rows={p:[r for r in all_rows if r["policy"]==p] for p in selected}
     if "repair-agent" in selected:
-        for baseline in ("fail-fast","bounded-retry","reflection"):
+        for baseline in ("fail-fast","bounded-retry","reflection","compensating-agent"):
             if baseline in selected:
                 comparisons[f"repair-agent_vs_{baseline}"]=paired_bootstrap(
                     baseline_rows["repair-agent"],baseline_rows[baseline],seed=seed)
+    if "compensating-agent" in selected and "repair-agent" in selected:
+        comparisons["compensating-agent_vs_repair-agent"]=paired_bootstrap(
+            baseline_rows["compensating-agent"],baseline_rows["repair-agent"],seed=seed)
     payload={"metadata":{"suite":suite,"scenario_count":len(scenarios),"runs_per_scenario":runs,
               "rows_per_policy":len(scenarios)*runs,"seed":seed,
               "warning":"Repeated runs of the same deterministic scenario are not independent samples."},
