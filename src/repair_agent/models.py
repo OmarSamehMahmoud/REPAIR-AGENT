@@ -50,6 +50,9 @@ class RunResult:
     prompt_tokens_est: int = 0
     completion_tokens_est: int = 0
     error: str = ""
+    ledger_entries: int = 0
+    irreversible_effects: int = 0
+    compensated_effects: int = 0
 
     def to_dict(self):
         return asdict(self)
