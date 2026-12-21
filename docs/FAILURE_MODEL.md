@@ -16,3 +16,18 @@ The reflection baseline is intentionally less conservative and can create a dupl
 These are simulator abstractions, not measurements from production APIs. Stale-read/version-conflict
 workflows and irreversible multi-step transactions remain future extensions; they are not claimed
 as implemented by this release.
+
+
+## Transaction ledger and compensation boundary
+
+Every successful mutation receives a per-run operation ID and a ledger entry with its
+tool, applied status, reversibility classification, and compensation status. CRM updates
+retain a before-image; simulated ticket creation can be compensated by cancelling the
+ticket. Email delivery is explicitly irreversible: the simulator refuses to label a sent
+email as undone. Compensation is a new business action, not time travel or proof that
+an external recipient did not receive a message.
+
+Run-level results and benchmark summaries expose ledger-entry counts, irreversible
+effects, and successful compensations. These are simulator measurements; real APIs
+must supply durable idempotency keys, transaction identifiers, and authoritative
+postcondition reads before equivalent guarantees can be claimed.
