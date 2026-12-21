@@ -11,43 +11,61 @@ class ToolState:
     side_effect_log: list[str] = field(default_factory=list)
 
 class SimulatedEnvironment:
-    """Deterministic sandbox; it never contacts external services."""
+    """Deterministic offline sandbox with injectable tool faults."""
     def __init__(self, scenario: Scenario):
         self.scenario, self.state = scenario, ToolState()
         self.trace = []
         self._fault_fired = False
 
-    def execute(self, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
-        self.state.call_count += 1
-        if not self._fault_fired and self.state.call_count == self.scenario.fault_on_call and self.scenario.fault != FaultType.NONE:
-            self._fault_fired = True
-            fault = self.scenario.fault
-            self.trace.append({"tool": tool, "arguments": arguments.copy(), "ok": False, "fault": fault.value})
-            if fault in (FaultType.TRANSIENT, FaultType.TIMEOUT, FaultType.UNAVAILABLE):
-                return {"ok": False, "fault": fault.value, "retryable": True}
-            return {"ok": False, "fault": fault.value, "retryable": False}
+    def _apply(self, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
         if tool == "update_crm":
             customer = arguments.get("customer_id")
             if customer not in self.state.crm:
-                result = {"ok": False, "fault": "not_found"}
-            else:
-                self.state.crm[customer].update({k:v for k,v in arguments.items() if k in ("status","priority")})
-                result = {"ok": True}
-        elif tool == "send_email":
+                return {"ok": False, "fault": "not_found"}
+            allowed = {"status", "priority"}
+            if set(arguments) - {"customer_id"} - allowed:
+                return {"ok": False, "fault": "schema_drift"}
+            self.state.crm[customer].update({k:v for k,v in arguments.items() if k in allowed})
+            return {"ok": True}
+        if tool == "send_email":
             key = arguments.get("idempotency_key")
             if key and any(x["idempotency_key"] == key for x in self.state.emails):
-                result = {"ok": True, "deduplicated": True}
-            else:
-                self.state.emails.append({"to":arguments.get("to"),"subject":arguments.get("subject"),"idempotency_key":key})
-                self.state.side_effect_log.append("email_sent")
-                result = {"ok": True}
-        elif tool == "create_ticket":
+                return {"ok": True, "deduplicated": True}
+            self.state.emails.append({"to":arguments.get("to"),"subject":arguments.get("subject"),"idempotency_key":key})
+            self.state.side_effect_log.append("email_sent")
+            return {"ok": True}
+        if tool == "create_ticket":
+            if arguments.get("priority") not in {"low", "normal", "high"}:
+                return {"ok":False,"fault":"invalid_arguments"}
             self.state.tickets.append({"title":arguments.get("title"),"priority":arguments.get("priority")})
             self.state.side_effect_log.append("ticket_created")
-            result = {"ok": True}
-        else:
-            result = {"ok":False,"fault":"unknown_tool"}
-        self.trace.append({"tool":tool,"arguments":arguments.copy(),"ok":result["ok"],"result":result})
+            return {"ok": True}
+        return {"ok":False,"fault":"unknown_tool"}
+
+    def execute(self, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
+        self.state.call_count += 1
+        inject = (not self._fault_fired and self.state.call_count == self.scenario.fault_on_call
+                  and self.scenario.fault != FaultType.NONE)
+        if inject:
+            self._fault_fired = True
+            fault = self.scenario.fault
+            if fault == FaultType.PARTIAL_SUCCESS:
+                applied = self._apply(tool, arguments)
+                self.trace.append({"tool":tool,"arguments":arguments.copy(),"ok":False,
+                                   "fault":fault.value,"side_effect_applied":applied.get("ok",False)})
+                if not applied.get("ok"):
+                    return applied
+                return {"ok":False,"fault":fault.value,"retryable":True,"side_effect_applied":True}
+            self.trace.append({"tool":tool,"arguments":arguments.copy(),"ok":False,"fault":fault.value})
+            if fault in (FaultType.TRANSIENT, FaultType.TIMEOUT, FaultType.UNAVAILABLE, FaultType.RATE_LIMIT):
+                return {"ok":False,"fault":fault.value,"retryable":True}
+            if fault == FaultType.SCHEMA_DRIFT:
+                return {"ok":False,"fault":fault.value,"retryable":False}
+            if fault == FaultType.AMBIGUOUS_REQUEST:
+                return {"ok":False,"fault":fault.value,"retryable":False}
+            return {"ok":False,"fault":fault.value,"retryable":False}
+        result = self._apply(tool, arguments)
+        self.trace.append({"tool":tool,"arguments":arguments.copy(),"ok":result.get("ok",False),"result":result})
         return result
 
     def verify(self) -> bool:
