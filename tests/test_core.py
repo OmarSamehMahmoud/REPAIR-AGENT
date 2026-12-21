@@ -178,3 +178,32 @@ def test_compensating_agent_preserves_constraints_across_research_suite():
             assert result.tool_calls==1
         else:
             assert result.success, scenario.scenario_id
+
+
+def test_paired_metric_bootstrap_uses_scenario_level_differences():
+    from repair_agent.analysis import paired_metric_bootstrap
+    candidate=[
+        {"scenario_id":"a","tool_calls":2,"constraints_preserved":True},
+        {"scenario_id":"b","tool_calls":4,"constraints_preserved":True},
+    ]
+    baseline=[
+        {"scenario_id":"a","tool_calls":3,"constraints_preserved":False},
+        {"scenario_id":"b","tool_calls":4,"constraints_preserved":True},
+    ]
+    calls=paired_metric_bootstrap(candidate,baseline,"tool_calls",seed=11,samples=100)
+    constraints=paired_metric_bootstrap(candidate,baseline,"constraints_preserved",seed=11,samples=100)
+    assert calls["mean_difference"] == -0.5
+    assert calls["paired_scenarios"] == 2
+    assert constraints["mean_difference"] == 0.5
+
+
+def test_compensating_agent_is_selectable_from_cli():
+    from repair_agent.cli import main
+    import sys
+    original=sys.argv
+    try:
+        sys.argv=["repair-agent","benchmark","--policy","compensating-agent",
+                  "--suite","pilot","--out",".test-cli-compensating"]
+        main()
+    finally:
+        sys.argv=original
