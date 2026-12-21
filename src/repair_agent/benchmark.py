@@ -4,7 +4,7 @@ from .scenarios import build_scenarios, build_research_scenarios
 from .runner import run_scenario
 from .analysis import paired_bootstrap
 
-POLICIES = ("fail-fast","bounded-retry","reflection","repair-agent")
+POLICIES = ("fail-fast","bounded-retry","reflection","repair-agent","compensating-agent")
 
 def summarize(rows):
     n=len(rows)
@@ -21,6 +21,8 @@ def summarize(rows):
         "mean_ledger_entries":statistics.mean(r.ledger_entries for r in rows) if n else 0,
         "irreversible_effects":sum(r.irreversible_effects for r in rows),
         "compensated_effects":sum(r.compensated_effects for r in rows),
+        "mean_compensation_attempts":statistics.mean(r.compensation_attempts for r in rows) if n else 0,
+        "compensation_failures":sum(r.compensation_failures for r in rows),
         "mean_latency_ms":statistics.mean(r.latency_ms for r in rows) if n else 0}
 
 class _Row:
