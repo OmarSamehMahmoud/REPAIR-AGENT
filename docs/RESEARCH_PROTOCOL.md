@@ -25,7 +25,8 @@ actions but cannot override deterministic safety gates.
 ## Policies
 
 Fail-fast; bounded retry; reflection-style retry/repair; deterministic REPAIR-AGENT;
-optional local-LLM proposal policy with deterministic safety gate.
+compensating-agent (transaction-aware partial-success recovery); optional local-LLM
+proposal policy with deterministic safety gate.
 
 ## Suites
 
@@ -69,6 +70,10 @@ are tested. For continuous metrics, use paired scenario-level bootstrap interval
 
 The current bootstrap output is descriptive and does not itself establish significance.
 The present implementation does not calculate McNemar p-values or Holm-adjusted inference.
+The compensating-agent ablation attempts simulator-supported compensation for reversible
+partial commits before retrying. For irreversible effects, it verifies the committed state
+and avoids replay when the requested postcondition already holds. This is a simulator
+strategy, not a guarantee that external APIs support rollback.
 
 ## Confirmatory-study requirements
 
