@@ -210,9 +210,11 @@ def run_workflow(scenario, strategy):
         if step not in completed:
             break
 
-    # Resume later dependent steps only when every earlier step is complete.
+    # Resume dependent steps only if the failed step was recovered.
+    can_resume = failed_step == 0 or STEPS[failed_step - 1] in completed
     next_index = len(completed) + 1
-    for index in range(next_index, len(STEPS) + 1):
+    for index in range(next_index if can_resume else len(STEPS) + 1,
+                       len(STEPS) + 1):
         step = STEPS[index - 1]
         if step in completed:
             continue
