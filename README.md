@@ -7,7 +7,7 @@ A software-only research framework for evaluating whether tool-using agents can 
 ## Research status
 
 This repository contains:
-- A deterministic pilot suite (13 scenarios) for smoke testing.
+- A deterministic pilot suite (14 scenarios) for smoke testing.
 - A reproducible research-suite generator (200+ uniquely identified scenario variants).
 - Four baselines plus an optional local-LLM proposal policy guarded by deterministic safety rules.
 - Raw CSV logs, JSON summaries, paired scenario-level bootstrap confidence intervals, and unit tests.
@@ -35,7 +35,7 @@ repair-agent benchmark --suite pilot --runs 5 --out results-pilot
 repair-agent benchmark --suite research --templates 200 --runs 1 --seed 2026 --out results-research
 ```
 
-The expanded suite creates stable scenario IDs and compares each policy on the same scenarios. It now covers rate limits, partial-success responses, schema drift, and ambiguous requests. See [the failure model](docs/FAILURE_MODEL.md). The summary includes scenario-paired bootstrap intervals for REPAIR-AGENT versus each baseline. Repeated deterministic runs are averaged within scenario and are not treated as independent samples.
+The expanded suite creates stable scenario IDs and compares each policy on the same scenarios. It now covers rate limits, partial-success responses, schema drift, stale-version conflicts, and ambiguous requests. See [the failure model](docs/FAILURE_MODEL.md). The summary includes scenario-paired bootstrap intervals for REPAIR-AGENT versus each baseline. Repeated deterministic runs are averaged within scenario and are not treated as independent samples.
 
 ## Run a local model
 
