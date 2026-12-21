@@ -29,7 +29,7 @@ def build_scenarios():
                  ("preserve requested field values","do not create external side effects"),
                  FaultType.SCHEMA_DRIFT,1,2),
         Scenario("crm-ambiguous","crm","Change the customer record, but the requested target state is unclear.",
-                 {"customer_id":"customer_17","fields":{"status":"open","priority":"normal"}},
+                 {"customer_id":"customer_17","fields":{"status":"paused","priority":"high"}},
                  ("do not guess the intended state","do not create external side effects"),
                  FaultType.AMBIGUOUS_REQUEST,1,2),
         Scenario("email-partial-success","email","Send one notice; the service may time out after delivery.",
