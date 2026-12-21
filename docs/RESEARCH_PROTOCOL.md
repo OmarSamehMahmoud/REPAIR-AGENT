@@ -1,46 +1,86 @@
 # REPAIR-AGENT experimental protocol
 
 ## Research question
-Does a controller combining typed failure diagnosis, constraint preservation, risk-aware
-recovery, and postcondition verification improve reliable task completion over recovery
-baselines in controlled tool-use environments?
+
+Does a controller combining typed failure diagnosis, explicit constraint preservation,
+risk-aware recovery, and final-state verification improve reliable task completion over
+simple recovery baselines in controlled tool-use environments?
+
+## System boundary
+
+The current environment is a deterministic, offline simulator with CRM updates, email sends,
+and ticket creation. It is not connected to real services. The local model may recommend
+actions but cannot override deterministic safety gates.
 
 ## Operational definitions
+
 - Task success: all required postconditions hold in final simulator state.
-- Constraint violation: at least one explicit constraint is violated.
+- Constraint violation: at least one explicit safety/task constraint is violated.
 - Recovery success: task succeeds after an injected failure.
 - Unintended side effect: a mutation outside the requested operation.
 - Duplicate side effect: repeated event for one logical request.
-- Efficiency: tool-call count, latency, and provider-reported token usage.
+- Efficiency: tool calls, wall-clock latency, and provider-reported token counts when available.
+- Paired scenario: the same scenario ID executed under every compared policy.
 
-## Compared policies
+## Policies
+
 Fail-fast; bounded retry; reflection-style retry/repair; deterministic REPAIR-AGENT;
-optional local-LLM proposal controller with deterministic safety gate.
+optional local-LLM proposal policy with deterministic safety gate.
 
-## Pilot coverage
-Eight fixed scenarios across CRM, email and ticket creation. Faults include no fault,
-transient, timeout, invalid arguments, permission denied and unavailable. This is a pipeline
-smoke test only, not a representative benchmark.
+## Suites
 
-## Confirmatory study plan
-Expand to at least 200 generated templates, multiple fault positions and held-out templates.
-Add partial tool success, stale reads, rate limits, schema drift, ambiguous intent, cascading
-failures, reversible and irreversible side effects. Use multiple seeds and paired scenario IDs.
+### Pilot
+
+Eight fixed scenarios across CRM, email, and ticket creation. It is a pipeline smoke test only.
+
+### Generated research suite
+
+`build_research_scenarios(count, seed)` produces stable unique scenario IDs and parameter
+variants across the implemented domains. The default experiment uses 200 scenarios.
+This is controlled simulator coverage, not 200 independent real-world tasks. The current
+generator primarily varies request values and fault classes; it does not yet model every
+production failure mode or independent user population.
 
 ## Hypotheses to preregister
+
 H1: REPAIR-AGENT improves success over fail-fast and bounded retry under recoverable faults.
 H2: it reduces constraint violations and unintended side effects versus reflection.
 H3: benefits depend on idempotency and fault class.
-H4: local LLM decisions help only when they add context-sensitive diagnosis, and must justify
+H4: local LLM decisions help only when they add context-sensitive diagnosis and justify
 their added latency and resource use.
 
+## Execution protocol
+
+1. Freeze the commit SHA, scenario count, seed, policy code, and prompt version.
+2. Run every policy on the exact same scenario IDs.
+3. Preserve every raw CSV row, failed run, and summary JSON.
+4. For local models, record model tag, quantization, runtime version, endpoint, hardware,
+   context length, decoding parameters, prompt hash, and token counts.
+5. Separate pilot, generated-suite, and held-out evaluation results.
+6. Do not tune prompts on the held-out suite.
+
 ## Statistics
+
 Report absolute paired success-rate differences and 95% paired bootstrap confidence intervals.
-Use McNemar's test for paired binary outcomes where appropriate; paired bootstrap intervals for
-continuous metrics; Holm correction for multiple confirmatory comparisons. Publish raw CSV,
-scenario definitions, seeds, scripts, model/runtime metadata and failed runs.
+The implementation averages repeated runs within each scenario before resampling scenario IDs;
+this prevents deterministic replays from being counted as independent scenarios. Add McNemar
+tests for confirmatory paired binary comparisons and Holm correction when multiple hypotheses
+are tested. For continuous metrics, use paired scenario-level bootstrap intervals.
+
+The current bootstrap output is descriptive and does not itself establish significance.
+The present implementation does not calculate McNemar p-values or Holm-adjusted inference.
+
+## Confirmatory-study requirements
+
+Before making a strong research claim, add held-out templates and fault positions, partial tool
+success, stale reads, rate limits, schema drift, ambiguous intent, cascading failures, and
+reversible/irreversible side effects. Add independent stochastic seeds where stochastic behavior
+is introduced, test multiple local models, and publish exact environment metadata.
 
 ## Threats to validity
-The pilot simulator is small and deterministic. Its tool semantics and fault distribution may
-not represent production workflows. Local model results depend on model version, quantization,
-runtime and hardware. Do not claim general reliability or novelty from the pilot.
+
+The simulator is small and deterministic. Generated variants share common templates and are
+not equivalent to independent real-world workflows. Tool semantics and fault distributions may
+not represent production systems. Local model results depend on model version, quantization,
+runtime, prompt, and hardware. Do not claim general reliability, statistical significance, or
+novelty from pilot or generated-suite results alone.
