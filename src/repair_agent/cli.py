@@ -11,7 +11,7 @@ def main():
     b.add_argument("--suite",choices=["pilot","research"],default="pilot")
     b.add_argument("--templates",type=int,default=200)
     b.add_argument("--seed",type=int,default=2026)
-    b.add_argument("--policy",choices=["all","fail-fast","bounded-retry","reflection","repair-agent","local-llm"],default="all")
+    b.add_argument("--policy",choices=["all","fail-fast","bounded-retry","reflection","repair-agent","compensating-agent","local-llm"],default="all")
     b.add_argument("--provider",choices=["ollama","openai-compatible"],default="ollama")
     b.add_argument("--model",default="qwen2.5:7b-instruct")
     b.add_argument("--base-url")
@@ -28,7 +28,7 @@ def main():
     adapter=None
     if args.policy=="local-llm":
         adapter=build_adapter(args.provider,args.model,args.base_url)
-        policies=["fail-fast","bounded-retry","reflection","repair-agent"]
+        policies=["fail-fast","bounded-retry","reflection","repair-agent","compensating-agent"]
         use_llm=True
     elif args.policy=="all":
         policies=None
