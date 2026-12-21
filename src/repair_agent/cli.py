@@ -1,6 +1,7 @@
 import argparse, json
 from .adapters import build_adapter
 from .benchmark import run_benchmark
+from .workflow import run_workflow_benchmark
 
 def main():
     p=argparse.ArgumentParser(prog="repair-agent")
@@ -19,7 +20,14 @@ def main():
     c.add_argument("--provider",choices=["ollama","openai-compatible"],default="ollama")
     c.add_argument("--model",default="qwen2.5:7b-instruct")
     c.add_argument("--base-url")
+    w=sub.add_parser("workflow-benchmark")
+    w.add_argument("--count",type=int,default=30)
+    w.add_argument("--seed",type=int,default=2026)
+    w.add_argument("--out",default="results-workflows")
     args=p.parse_args()
+    if args.cmd=="workflow-benchmark":
+        print(json.dumps(run_workflow_benchmark(args.count,args.seed,args.out),indent=2))
+        return
     if args.cmd=="local-check":
         reply=build_adapter(args.provider,args.model,args.base_url).complete("Return JSON only.",'{"ping":true}')
         print(json.dumps({"model":args.model,"reply":reply.text,"latency_ms":reply.latency_ms,
