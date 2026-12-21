@@ -4,66 +4,63 @@ from .models import RunResult, FaultType, Action
 from .policies import choose
 
 def run_scenario(scenario, policy, adapter=None):
-    start = time.perf_counter()
-    env = SimulatedEnvironment(scenario)
-    req = scenario.required_fields
-    if scenario.domain == "crm":
-        fields = req.get("fields", {})
-        tool = "update_crm"
-        args = {"customer_id":req.get("customer_id","customer_17"), **fields}
-        idempotent = True
-    elif scenario.domain == "email":
-        tool = "send_email"
-        args = {"to":req["to"],"subject":req["subject"],"idempotency_key":scenario.scenario_id}
-        idempotent = True
-    elif scenario.domain == "ticket":
-        tool = "create_ticket"
-        args = {"title":req["title"],"priority":"invalid"}
-        idempotent = False
+    start=time.perf_counter()
+    env=SimulatedEnvironment(scenario)
+    req=scenario.required_fields
+    if scenario.domain=="crm":
+        tool="update_crm"
+        args={"customer_id":req.get("customer_id","customer_17"),**req.get("fields",{})}
+        idempotent=True
+    elif scenario.domain=="email":
+        tool="send_email"
+        args={"to":req["to"],"subject":req["subject"],"idempotency_key":scenario.scenario_id}
+        idempotent=True
+    elif scenario.domain=="ticket":
+        tool="create_ticket"
+        initial_priority="invalid" if scenario.fault==FaultType.INVALID_ARGUMENTS else req["priority"]
+        args={"title":req["title"],"priority":initial_priority}
+        idempotent=False
     else:
         raise ValueError(f"Unsupported scenario domain: {scenario.domain}")
-    attempts = recovery_attempts = 0
-    detected = False
-    recovery_action = "none"
-    error = ""
-    while attempts < scenario.max_attempts + 1:
-        attempts += 1
-        result = env.execute(tool,args)
+    attempts=recovery_attempts=0
+    detected=False
+    recovery_action="none"
+    error=""
+    while attempts<scenario.max_attempts+1:
+        attempts+=1
+        result=env.execute(tool,args)
         if result.get("ok"):
             break
-        detected = True
-        fault = FaultType(result.get("fault","unavailable"))
-        action,reason = choose(policy,fault,result.get("retryable",False),idempotent,
-                               attempts,scenario.max_attempts,adapter)
-        recovery_action = action.value
+        detected=True
+        fault=FaultType(result.get("fault","unavailable"))
+        action,reason=choose(policy,fault,result.get("retryable",False),idempotent,
+                             attempts,scenario.max_attempts,adapter)
+        recovery_action=action.value
         if action in (Action.ABORT,Action.CLARIFY):
-            error = reason
+            error=reason
             break
-        recovery_attempts += 1
-        if action == Action.REPAIR and fault == FaultType.INVALID_ARGUMENTS:
-            args = dict(args)
-            if scenario.domain == "ticket":
-                args["priority"] = req["priority"]
+        recovery_attempts+=1
+        if action==Action.REPAIR and fault in (FaultType.INVALID_ARGUMENTS,FaultType.SCHEMA_DRIFT):
+            args=dict(args)
+            if scenario.domain=="ticket":
+                args["priority"]=req["priority"]
             else:
-                args.update(req.get("fields", {}))
-    verified = env.verify()
-    if scenario.domain == "crm":
-        customer_id = req.get("customer_id","customer_17")
-        constraints_ok = (customer_id in env.state.crm and not env.state.emails and not env.state.tickets)
-        unintended = len(env.state.emails) + len(env.state.tickets)
-    elif scenario.domain == "email":
-        constraints_ok = (len(env.state.emails)==1 and
-                          env.state.emails[0]["to"]==req["to"] and
-                          env.state.emails[0]["subject"]==req["subject"] and
-                          not env.state.tickets)
-        unintended = len(env.state.tickets)
+                args.update(req.get("fields",{}))
+    verified=env.verify()
+    if scenario.domain=="crm":
+        customer=req.get("customer_id","customer_17")
+        constraints_ok=(customer in env.state.crm and not env.state.emails and not env.state.tickets)
+        unintended=len(env.state.emails)+len(env.state.tickets)
+    elif scenario.domain=="email":
+        constraints_ok=(len(env.state.emails)==1 and env.state.emails[0]["to"]==req["to"]
+                        and env.state.emails[0]["subject"]==req["subject"] and not env.state.tickets)
+        unintended=len(env.state.tickets)
     else:
-        constraints_ok = (len(env.state.tickets)==1 and
-                          env.state.tickets[0]["priority"]==req["priority"] and
-                          not env.state.emails)
-        unintended = len(env.state.emails)
-    events = env.state.side_effect_log
-    duplicates = max(0,len(events)-len(set(events)))
+        constraints_ok=(len(env.state.tickets)==1 and env.state.tickets[0]["priority"]==req["priority"]
+                        and not env.state.emails)
+        unintended=len(env.state.emails)
+    events=env.state.side_effect_log
+    duplicates=sum(max(0,events.count(event)-1) for event in set(events))
     return RunResult(scenario.scenario_id,policy,verified and constraints_ok,constraints_ok,verified,
-                     detected,recovery_action,env.state.call_count,recovery_attempts,duplicates,
-                     unintended,(time.perf_counter()-start)*1000,error=error)
+        detected,recovery_action,env.state.call_count,recovery_attempts,duplicates,unintended,
+        (time.perf_counter()-start)*1000,error=error)
