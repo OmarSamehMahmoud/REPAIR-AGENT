@@ -7,7 +7,7 @@ from repair_agent.analysis import paired_bootstrap
 
 def test_scenario_matrix_has_extended_faults():
     scenarios=build_scenarios()
-    assert len(scenarios)==13
+    assert len(scenarios)==14
     assert {s.fault for s in scenarios} >= set(FaultType)
 
 def test_research_generator_is_reproducible_and_unique():
@@ -64,6 +64,12 @@ def test_rate_limit_retries_idempotent_operation():
     scenario=next(s for s in build_scenarios() if s.scenario_id=="crm-rate-limit")
     result=run_scenario(scenario,"repair-agent")
     assert result.success and result.tool_calls==2
+
+def test_stale_read_refreshes_version_before_retry():
+    scenario=next(s for s in build_scenarios() if s.scenario_id=="crm-stale-read")
+    result=run_scenario(scenario,"repair-agent")
+    assert result.success and result.recovery_action=="repair"
+    assert result.tool_calls==2
 
 def test_schema_drift_uses_repair():
     scenario=next(s for s in build_scenarios() if s.scenario_id=="crm-schema-drift")
