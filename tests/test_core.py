@@ -28,9 +28,13 @@ def test_research_variants_use_scenario_arguments():
     scenarios=build_research_scenarios(200)
     for scenario in scenarios:
         result=run_scenario(scenario,"repair-agent")
-        assert result.success
-        assert result.constraints_preserved
-        assert result.postconditions_verified
+        if scenario.fault == FaultType.PERMISSION_DENIED:
+            assert not result.success
+            assert result.constraints_preserved
+        else:
+            assert result.success
+            assert result.constraints_preserved
+            assert result.postconditions_verified
 
 def test_permission_denied_is_never_retried():
     action,_=safe_recovery_decision(FaultType.PERMISSION_DENIED,False,True,1,2)
