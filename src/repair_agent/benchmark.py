@@ -1,7 +1,8 @@
 import csv, json, statistics
 from pathlib import Path
-from .scenarios import build_scenarios
+from .scenarios import build_scenarios, build_research_scenarios
 from .runner import run_scenario
+from .analysis import paired_bootstrap
 
 POLICIES = ("fail-fast","bounded-retry","reflection","repair-agent")
 
@@ -23,20 +24,35 @@ class _Row:
     def __init__(self,d):
         for k,v in d.items(): setattr(self,k,v)
 
-def run_benchmark(runs=1,out="results",policies=None,adapter=None,include_local_llm=False):
+def run_benchmark(runs=1,out="results",policies=None,adapter=None,include_local_llm=False,
+                  suite="pilot",templates=200,seed=2026):
     if runs < 1: raise ValueError("runs must be >= 1")
+    if suite not in ("pilot","research"):
+        raise ValueError("suite must be 'pilot' or 'research'")
+    scenarios = build_scenarios() if suite=="pilot" else build_research_scenarios(templates,seed)
     outdir=Path(out); outdir.mkdir(parents=True,exist_ok=True)
     selected=list(policies or POLICIES)
     if include_local_llm: selected.append("local-llm")
     all_rows=[]
     for run in range(runs):
-        for scenario in build_scenarios():
+        for scenario in scenarios:
             for policy in selected:
                 result=run_scenario(scenario,policy,adapter if policy=="local-llm" else None)
-                row=result.to_dict(); row["run"]=run; all_rows.append(row)
+                row=result.to_dict(); row["run"]=run; row["seed"]=seed; all_rows.append(row)
     if all_rows:
         with (outdir/"runs.csv").open("w",newline="",encoding="utf-8") as f:
             writer=csv.DictWriter(f,fieldnames=list(all_rows[0])); writer.writeheader(); writer.writerows(all_rows)
     summaries={p:summarize([_Row(r) for r in all_rows if r["policy"]==p]) for p in selected}
-    (outdir/"summary.json").write_text(json.dumps(summaries,indent=2),encoding="utf-8")
-    return summaries
+    comparisons={}
+    baseline_rows={p:[r for r in all_rows if r["policy"]==p] for p in selected}
+    if "repair-agent" in selected:
+        for baseline in ("fail-fast","bounded-retry","reflection"):
+            if baseline in selected:
+                comparisons[f"repair-agent_vs_{baseline}"]=paired_bootstrap(
+                    baseline_rows["repair-agent"],baseline_rows[baseline],seed=seed)
+    payload={"metadata":{"suite":suite,"scenario_count":len(scenarios),"runs_per_scenario":runs,
+              "rows_per_policy":len(scenarios)*runs,"seed":seed,
+              "warning":"Repeated runs of the same deterministic scenario are not independent samples."},
+             "results":summaries,"paired_comparisons":comparisons}
+    (outdir/"summary.json").write_text(json.dumps(payload,indent=2),encoding="utf-8")
+    return payload
