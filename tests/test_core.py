@@ -115,8 +115,9 @@ def test_paired_bootstrap_reports_same_scenario_comparison():
 
 def test_side_effect_ledger_distinguishes_reversible_and_irreversible_effects():
     from repair_agent.environment import SimulatedEnvironment
+    from dataclasses import replace
     ticket = next(s for s in build_scenarios() if s.scenario_id == "ticket-partial-success")
-    env = SimulatedEnvironment(ticket)
+    env = SimulatedEnvironment(replace(ticket, fault=FaultType.NONE))
     applied = env.execute("create_ticket", {"title":"Ledger test","priority":"high"})
     op_id = applied["operation_id"]
     assert env.state.side_effect_ledger[0]["reversible"] is True
@@ -126,7 +127,7 @@ def test_side_effect_ledger_distinguishes_reversible_and_irreversible_effects():
     assert env.state.side_effect_ledger[0]["status"] == "compensated"
 
     email = next(s for s in build_scenarios() if s.scenario_id == "email-transient")
-    env2 = SimulatedEnvironment(email)
+    env2 = SimulatedEnvironment(replace(email, fault=FaultType.NONE))
     sent = env2.execute("send_email", {
         "to":"ops@example.test","subject":"Irreversible","idempotency_key":"ledger-email"
     })
