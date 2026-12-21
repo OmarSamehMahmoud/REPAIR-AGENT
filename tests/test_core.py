@@ -143,3 +143,24 @@ def test_run_result_exposes_side_effect_accounting():
     assert result.ledger_entries == 1
     assert result.irreversible_effects == 1
     assert result.compensated_effects == 0
+
+
+def test_compensating_agent_rolls_back_partial_ticket_before_retry():
+    scenario=next(s for s in build_scenarios() if s.scenario_id=="ticket-partial-success")
+    result=run_scenario(scenario,"compensating-agent")
+    assert result.success and result.constraints_preserved
+    assert result.tool_calls==2
+    assert result.compensation_attempts==1
+    assert result.compensation_failures==0
+    assert result.compensated_effects==1
+    assert result.recovery_action=="compensate_then_retry"
+
+
+def test_compensating_agent_verifies_irreversible_email_without_replay():
+    scenario=next(s for s in build_scenarios() if s.scenario_id=="email-partial-success")
+    result=run_scenario(scenario,"compensating-agent")
+    assert result.success and result.postconditions_verified
+    assert result.tool_calls==1
+    assert result.compensation_attempts==0
+    assert result.irreversible_effects==1
+    assert result.recovery_action=="verify_irreversible_commit"
