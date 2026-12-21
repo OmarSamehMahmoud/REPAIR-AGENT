@@ -44,6 +44,10 @@ def run_scenario(scenario, policy, adapter=None):
             args=dict(args)
             if fault==FaultType.STALE_READ:
                 args["expected_version"]=result["current_version"]
+            elif fault==FaultType.SCHEMA_DRIFT:
+                for old_name,new_name in result.get("field_map",{}).items():
+                    if old_name in args:
+                        args[new_name]=args.pop(old_name)
             if scenario.domain=="ticket":
                 args["priority"]=req["priority"]
             else:
