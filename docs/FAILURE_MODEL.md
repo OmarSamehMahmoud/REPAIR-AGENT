@@ -6,6 +6,7 @@ The simulator now includes additional controlled fault classes:
 - **Partial success:** the tool applies its mutation but returns a failure response. The controller must inspect final state before deciding whether another attempt is safe.
 - **Schema drift:** injected tool-contract mismatch; the recovery policy may repair arguments.
 - **Ambiguous request:** the controller must ask for clarification rather than guess or mutate state.
+- **Stale read/version conflict:** a concurrent writer advances the CRM record version after the agent reads it. The agent refreshes the returned version token before retrying the idempotent update.
 
 The partial-success cases deliberately contrast an idempotent email operation (stable idempotency key)
 with a non-idempotent ticket creation. The deterministic REPAIR-AGENT controller retries the former
