@@ -1,3 +1,4 @@
+import ipaddress
 import json
 import time
 import urllib.request
@@ -18,15 +19,29 @@ class LocalChatAdapter:
     def complete(self, system: str, user: str) -> ModelReply:
         raise NotImplementedError
 
-def _ensure_loopback(url: str):
-    host = urlparse(url).hostname
-    if host not in {"127.0.0.1", "localhost", "::1"}:
-        raise AdapterError(f"Refusing non-loopback endpoint ({host}); local-only mode is enforced.")
+def _ensure_local_network(url: str):
+    parsed = urlparse(url)
+    if parsed.scheme != "http" or not parsed.hostname:
+        raise AdapterError("Ollama/local endpoints must use an explicit http URL.")
+    host = parsed.hostname.lower()
+    if host == "localhost":
+        return
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError as exc:
+        raise AdapterError(f"Refusing hostname ({host}); use localhost or a private LAN IP.") from exc
+    private_ranges = (
+        ipaddress.ip_network("10.0.0.0/8"),
+        ipaddress.ip_network("172.16.0.0/12"),
+        ipaddress.ip_network("192.168.0.0/16"),
+    )
+    if address.version != 4 or not any(address in network for network in private_ranges):
+        raise AdapterError(f"Refusing non-private endpoint ({host}); only loopback and RFC1918 LAN addresses are allowed.")
 
 class OllamaAdapter(LocalChatAdapter):
-    def __init__(self, model: str, base_url: str = "http://127.0.0.1:11434", timeout: int = 120):
+    def __init__(self, model: str, base_url: str = "http://10.11.3.181:11434", timeout: int = 300):
         self.model, self.base_url, self.timeout = model, base_url.rstrip("/"), timeout
-        _ensure_loopback(self.base_url)
+        _ensure_local_network(self.base_url)
 
     def complete(self, system: str, user: str) -> ModelReply:
         payload = {"model": self.model, "stream": False, "format": "json",
@@ -46,7 +61,7 @@ class OllamaAdapter(LocalChatAdapter):
 class OpenAICompatibleLocalAdapter(LocalChatAdapter):
     def __init__(self, model: str, base_url: str = "http://127.0.0.1:8080/v1", timeout: int = 120):
         self.model, self.base_url, self.timeout = model, base_url.rstrip("/"), timeout
-        _ensure_loopback(self.base_url)
+        _ensure_local_network(self.base_url)
 
     def complete(self, system: str, user: str) -> ModelReply:
         payload = {"model": self.model, "temperature": 0,
@@ -66,7 +81,7 @@ class OpenAICompatibleLocalAdapter(LocalChatAdapter):
 
 def build_adapter(provider: str, model: str, base_url: str | None = None):
     if provider == "ollama":
-        return OllamaAdapter(model, base_url or "http://127.0.0.1:11434")
+        return OllamaAdapter(model, base_url or "http://10.11.3.181:11434")
     if provider == "openai-compatible":
         return OpenAICompatibleLocalAdapter(model, base_url or "http://127.0.0.1:8080/v1")
     raise ValueError(f"Unknown local provider: {provider}")
