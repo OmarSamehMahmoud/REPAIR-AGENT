@@ -65,7 +65,9 @@ The local-LLM policy runs alongside the baselines. Endpoints are restricted to l
 - `bounded-retry`: retry only retryable, idempotent operations within budget.
 - `reflection`: reflection-style retry/repair baseline.
 - `repair-agent`: typed-fault recovery with idempotency-aware safety gate.
-- `local-llm`: local model proposes an action; deterministic gate retains final authority.\n\nWorkflow recovery strategies additionally include `no-compensation`, `rollback`, and `verify-resume` in the dedicated workflow benchmark.
+- `local-llm`: local model proposes an action; deterministic gate retains final authority.
+
+Workflow recovery strategies additionally include `no-compensation`, `rollback`, and `verify-resume` in the dedicated workflow benchmark.
 
 ## Outputs
 
