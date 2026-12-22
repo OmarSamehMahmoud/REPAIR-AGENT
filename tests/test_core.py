@@ -2,7 +2,7 @@ from repair_agent.scenarios import build_scenarios, build_research_scenarios
 from repair_agent.runner import run_scenario
 from repair_agent.controller import safe_recovery_decision
 from repair_agent.models import FaultType, Action
-from repair_agent.adapters import OllamaAdapter, AdapterError
+from repair_agent.adapters import OllamaAdapter, AdapterError, build_adapter
 from repair_agent.analysis import paired_bootstrap
 
 def test_scenario_matrix_has_extended_faults():
@@ -207,3 +207,17 @@ def test_compensating_agent_is_selectable_from_cli():
         main()
     finally:
         sys.argv=original
+
+
+
+def test_private_lan_ollama_endpoint_is_allowed_and_public_is_rejected():
+    adapter = build_adapter("ollama", "qwen3.8:latest", "http://10.11.3.181:11434")
+    assert adapter.base_url == "http://10.11.3.181:11434"
+    assert adapter.model == "qwen3.8:latest"
+    for endpoint in ("https://example.com", "http://8.8.8.8:11434"):
+        try:
+            build_adapter("ollama", "qwen3.8:latest", endpoint)
+        except AdapterError:
+            pass
+        else:
+            assert False, f"public endpoint should be rejected: {endpoint}"
