@@ -31,4 +31,5 @@ jobs:
           path: |
             .test-results/**
             .test-results-research/**
+            .test-workflows/**
           if-no-files-found: ignore
