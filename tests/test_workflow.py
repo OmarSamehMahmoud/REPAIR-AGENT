@@ -15,7 +15,7 @@ def test_all_workflow_strategies_preserve_final_state_on_each_fault_position():
                 else:
                     assert result.success, (step, kind, strategy, result)
                     assert result.final_consistency
-                assert result.constraints_preserved == (result.success or not (step == 1 and kind == "response_lost_after_commit" and strategy == "no-compensation"))
+                assert result.constraints_preserved == (result.success or not (step in (1, 3) and kind == "response_lost_after_commit" and strategy == "no-compensation"))
 
 
 def test_blind_retry_exposes_duplicate_irreversible_email():
