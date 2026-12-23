@@ -1,0 +1,37 @@
+name: research-benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      templates:
+        description: "Number of generated scenarios"
+        required: true
+        default: "200"
+        type: string
+      seed:
+        description: "Reproducibility seed"
+        required: true
+        default: "2026"
+        type: string
+  schedule:
+    - cron: "17 2 * * 1"
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[test]"
+      - run: pytest -q
+      - name: Run paired research benchmark
+        run: |
+          repair-agent benchmark --suite research --templates ${{ inputs.templates || '200' }} --runs 1 --seed ${{ inputs.seed || '2026' }} --out research-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-agent-research-results
+          path: research-results/
+          if-no-files-found: error

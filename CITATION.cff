@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use REPAIR-AGENT in academic work, please cite the repository and the exact commit used."
+title: "REPAIR-AGENT: Reliable Execution, Planning, and Adaptive Instruction Recovery for Agentic Systems"
+type: software
+authors:
+  - family-names: Mahmoud
+    given-names: Omar Sameh
+repository-code: "https://github.com/OmarSamehMahmoud/REPAIR-AGENT"
+license: MIT
+version: 0.3.0
+date-released: 2026-12-22
