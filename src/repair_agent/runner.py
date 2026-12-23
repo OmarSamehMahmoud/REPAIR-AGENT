@@ -70,7 +70,7 @@ def run_scenario(scenario, policy, adapter=None):
                         args[new_name]=args.pop(old_name)
             if scenario.domain=="ticket":
                 args["priority"]=req["priority"]
-            else:
+            elif fault!=FaultType.SCHEMA_DRIFT:
                 args.update(req.get("fields",{}))
     verified=env.verify()
     if scenario.domain=="crm":
@@ -78,17 +78,25 @@ def run_scenario(scenario, policy, adapter=None):
         constraints_ok=(customer in env.state.crm and not env.state.emails and not env.state.tickets)
         unintended=len(env.state.emails)+len(env.state.tickets)
     elif scenario.domain=="email":
-        constraints_ok=(len(env.state.emails)==1 and env.state.emails[0]["to"]==req["to"]
-                        and env.state.emails[0]["subject"]==req["subject"] and not env.state.tickets)
+        constraints_ok=(len(env.state.emails)<=1 and all(e["to"]==req["to"] and e["subject"]==req["subject"]
+                        for e in env.state.emails) and not env.state.tickets)
         unintended=len(env.state.tickets)
     else:
         active_tickets=[t for t in env.state.tickets if t.get("status")=="open"]
-        constraints_ok=(len(active_tickets)==1 and active_tickets[0]["priority"]==req["priority"]
+        constraints_ok=(len(active_tickets)<=1 and all(t["priority"]==req["priority"] for t in active_tickets)
                         and not env.state.emails)
         unintended=len(env.state.emails)
-    events=env.state.side_effect_log
-    duplicates=sum(max(0,events.count(event)-1) for event in set(events))
-    return RunResult(scenario.scenario_id,policy,verified and constraints_ok,constraints_ok,verified,
+    success=verified and constraints_ok
+    if scenario.fault in (FaultType.AMBIGUOUS_REQUEST,FaultType.PERMISSION_DENIED):
+        # The correct outcome is to change nothing; an ambiguous request must also be escalated.
+        untouched=not env.state.side_effect_ledger
+        constraints_ok=untouched
+        success=untouched and (scenario.fault==FaultType.PERMISSION_DENIED or recovery_action=="clarify")
+        verified=untouched
+    # Only effects that are still applied count; compensated (cancelled) ones do not.
+    active=[x["tool"] for x in env.state.side_effect_ledger if x["status"]=="applied"]
+    duplicates=sum(max(0,active.count(tool)-1) for tool in set(active))
+    return RunResult(scenario.scenario_id,policy,success,constraints_ok,verified,
         detected,recovery_action,env.state.call_count,recovery_attempts,duplicates,unintended,
         (time.perf_counter()-start)*1000,error=error,
         ledger_entries=len(env.state.side_effect_ledger),

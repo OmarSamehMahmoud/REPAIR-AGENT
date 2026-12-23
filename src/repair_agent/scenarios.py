@@ -62,7 +62,9 @@ def build_research_scenarios(count=200, seed=2026):
         if template.domain == "crm":
             fields = dict(template.required_fields.get("fields", {}))
             if template.fault not in (FaultType.SCHEMA_DRIFT, FaultType.AMBIGUOUS_REQUEST):
-                fields = {"status":rng.choice(statuses),"priority":rng.choice(priorities)}
+                # Never request the initial state, which would pass without any update.
+                fields = rng.choice([{"status":s,"priority":p} for s in statuses for p in priorities
+                                     if (s,p) != ("open","normal")])
             task = f"Case {i+1}: update customer_17 with the requested CRM values."
             scenarios.append(replace(template,scenario_id=sid,task=task,
                 required_fields={"customer_id":"customer_17","fields":fields},

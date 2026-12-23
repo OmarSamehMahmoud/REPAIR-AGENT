@@ -29,7 +29,7 @@ def test_generated_scenarios_preserve_constraints_and_safe_recovery():
         assert result.constraints_preserved, scenario.scenario_id
         if scenario.fault==FaultType.AMBIGUOUS_REQUEST:
             assert result.recovery_action=="clarify"
-            assert not result.success
+            assert result.success
         elif scenario.fault==FaultType.PERMISSION_DENIED:
             assert result.recovery_action=="abort"
             assert result.tool_calls==1
@@ -172,7 +172,7 @@ def test_compensating_agent_preserves_constraints_across_research_suite():
         assert result.constraints_preserved, scenario.scenario_id
         if scenario.fault==FaultType.AMBIGUOUS_REQUEST:
             assert result.recovery_action=="clarify"
-            assert not result.success
+            assert result.success
         elif scenario.fault==FaultType.PERMISSION_DENIED:
             assert result.recovery_action=="abort"
             assert result.tool_calls==1
@@ -221,3 +221,33 @@ def test_private_lan_ollama_endpoint_is_allowed_and_public_is_rejected():
             pass
         else:
             assert False, f"public endpoint should be rejected: {endpoint}"
+
+
+def _pilot(name):
+    return next(s for s in build_scenarios() if s.scenario_id==name)
+
+
+def test_guessing_on_ambiguous_request_is_a_failure():
+    result=run_scenario(_pilot("crm-ambiguous"),"reflection")
+    assert not result.success and not result.constraints_preserved
+
+
+def test_research_crm_targets_differ_from_initial_state():
+    for s in build_research_scenarios(200,2026):
+        if s.domain=="crm":
+            assert s.required_fields["fields"]!={"status":"open","priority":"normal"}
+
+
+def test_cancelled_ticket_is_not_counted_as_duplicate():
+    result=run_scenario(_pilot("ticket-partial-success"),"compensating-agent")
+    assert result.duplicate_side_effects==0
+
+
+def test_schema_drift_persists_until_repaired():
+    assert not run_scenario(_pilot("crm-schema-drift"),"reflection").success
+    assert run_scenario(_pilot("crm-schema-drift"),"repair-agent").success
+
+
+def test_doing_nothing_is_not_a_constraint_violation():
+    result=run_scenario(_pilot("email-transient"),"fail-fast")
+    assert not result.success and result.constraints_preserved

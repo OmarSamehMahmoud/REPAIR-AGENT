@@ -17,6 +17,7 @@ class SimulatedEnvironment:
         self.scenario, self.state = scenario, ToolState()
         self.trace = []
         self._fault_fired = False
+        self._drifted = False
 
     def _record_effect(self, tool: str, details: dict[str, Any], reversible: bool) -> str:
         operation_id = f"{tool}-{len(self.state.side_effect_ledger) + 1}"
@@ -115,12 +116,18 @@ class SimulatedEnvironment:
             if fault in (FaultType.TRANSIENT, FaultType.TIMEOUT, FaultType.UNAVAILABLE, FaultType.RATE_LIMIT):
                 return {"ok":False,"fault":fault.value,"retryable":True}
             if fault == FaultType.SCHEMA_DRIFT:
+                self._drifted = True
                 return {"ok":False,"fault":fault.value,"retryable":False,
                         "field_map":{"priority":"urgency"}}
             if fault == FaultType.AMBIGUOUS_REQUEST:
                 return {"ok":False,"fault":fault.value,"retryable":False}
             return {"ok":False,"fault":fault.value,"retryable":False}
-        result = self._apply(tool, arguments)
+        if self._drifted and "priority" in arguments:
+            # A changed tool contract stays changed: the old field keeps failing.
+            result = {"ok":False,"fault":FaultType.SCHEMA_DRIFT.value,"retryable":False,
+                      "field_map":{"priority":"urgency"}}
+        else:
+            result = self._apply(tool, arguments)
         self.trace.append({"tool":tool,"arguments":arguments.copy(),"ok":result.get("ok",False),"result":result})
         return result
 
