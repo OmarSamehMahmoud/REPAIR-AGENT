@@ -32,6 +32,7 @@ class Scenario:
     fault_on_call: int = 1
     max_attempts: int = 2
     side_effect_tool: bool = False
+    template_id: str = ""
 
 @dataclass
 class RunResult:
@@ -55,6 +56,10 @@ class RunResult:
     compensated_effects: int = 0
     compensation_attempts: int = 0
     compensation_failures: int = 0
+    template_id: str = ""
+    fault: str = ""
+    domain: str = ""
+    decision_source: str = ""
 
     def to_dict(self):
         return asdict(self)

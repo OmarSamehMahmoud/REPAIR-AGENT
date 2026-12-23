@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Research suite: 200 generated variants of 14 simulator templates (seed 2026). Reported success is the fraction of scenarios that end verified and constraint-preserving.}
+\label{tab:main-research}
+\begin{tabular}{lcccccc}
+\toprule
+Policy & Task success (\%) & 95\% CI & Constraint viol. (\%) & Postcond.\ verified (\%) & Tool calls & Dup.\ effects \\
+\midrule
+Fail-fast & 29.5 & [23.6, 36.2] & 14.0 & 29.5 & 1.00 & 0 \\
+Bounded retry & 60.5 & [53.6, 67.0] & 7.0 & 60.5 & 1.43 & 0 \\
+Reflection & 75.0 & [68.6, 80.5] & 7.0 & 82.0 & 2.00 & 14 \\
+REPAIR-AGENT & 87.5 & [82.2, 91.4] & 0.0 & 87.5 & 1.72 & 0 \\
+Compensating agent & 87.5 & [82.2, 91.4] & 0.0 & 87.5 & 1.72 & 14 \\
+\bottomrule
+\end{tabular}
+\end{table}

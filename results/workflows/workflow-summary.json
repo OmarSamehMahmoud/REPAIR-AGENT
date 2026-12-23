@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "scenario_count": 180,
+    "base_workflow_templates": 6,
+    "variants_per_template": 30,
+    "seed": 2026,
+    "fault_positions": [
+      1,
+      2,
+      3
+    ],
+    "faults": [
+      "response_lost_after_commit",
+      "transient_before_commit"
+    ],
+    "warning": "Deterministic simulator variants share one workflow template; not independent real-world workflows."
+  },
+  "results": {
+    "no-compensation": {
+      "n": 180,
+      "success_rate": 0.6666666666666666,
+      "final_consistency_rate": 0.6666666666666666,
+      "constraint_preservation_rate": 0.6666666666666666,
+      "recovery_success_rate": 0.6666666666666666,
+      "mean_tool_calls": 4,
+      "duplicate_effects": 60,
+      "irreversible_effects": 210,
+      "compensation_attempts": 0,
+      "compensation_overhead": 0,
+      "mean_latency_ms": 0.017519442028262548
+    },
+    "rollback": {
+      "n": 180,
+      "success_rate": 1.0,
+      "final_consistency_rate": 1.0,
+      "constraint_preservation_rate": 1.0,
+      "recovery_success_rate": 1.0,
+      "mean_tool_calls": 3.8333333333333335,
+      "duplicate_effects": 0,
+      "irreversible_effects": 180,
+      "compensation_attempts": 90,
+      "compensation_overhead": 90,
+      "mean_latency_ms": 0.019592778213943046
+    },
+    "verify-resume": {
+      "n": 180,
+      "success_rate": 1.0,
+      "final_consistency_rate": 1.0,
+      "constraint_preservation_rate": 1.0,
+      "recovery_success_rate": 1.0,
+      "mean_tool_calls": 3.5,
+      "duplicate_effects": 0,
+      "irreversible_effects": 180,
+      "compensation_attempts": 0,
+      "compensation_overhead": 0,
+      "mean_latency_ms": 0.0183261096632729
+    },
+    "repair-agent": {
+      "n": 180,
+      "success_rate": 1.0,
+      "final_consistency_rate": 1.0,
+      "constraint_preservation_rate": 1.0,
+      "recovery_success_rate": 1.0,
+      "mean_tool_calls": 3.5,
+      "duplicate_effects": 0,
+      "irreversible_effects": 180,
+      "compensation_attempts": 0,
+      "compensation_overhead": 0,
+      "mean_latency_ms": 0.0159305597965916
+    },
+    "compensating-agent": {
+      "n": 180,
+      "success_rate": 1.0,
+      "final_consistency_rate": 1.0,
+      "constraint_preservation_rate": 1.0,
+      "recovery_success_rate": 1.0,
+      "mean_tool_calls": 3.8333333333333335,
+      "duplicate_effects": 0,
+      "irreversible_effects": 180,
+      "compensation_attempts": 60,
+      "compensation_overhead": 60,
+      "mean_latency_ms": 0.018444437430136733
+    }
+  }
+}

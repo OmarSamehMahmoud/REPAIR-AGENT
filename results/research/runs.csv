@@ -1,0 +1,1001 @@
+scenario_id,policy,success,constraints_preserved,postconditions_verified,fault_detected,recovery_action,tool_calls,recovery_attempts,duplicate_side_effects,unintended_side_effects,latency_ms,prompt_tokens_est,completion_tokens_est,error,ledger_entries,irreversible_effects,compensated_effects,compensation_attempts,compensation_failures,template_id,fault,domain,decision_source,run,seed
+research-0001-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.06340001709759235,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0001-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.0350000336766243,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0001-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.020099920220673084,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0001-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.016799895092844963,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0001-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.01650000922381878,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0002-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.03130000550299883,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0002-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.032400013878941536,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0002-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.026400084607303143,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0002-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.025699962861835957,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0002-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.026099965907633305,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0003-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.017300015315413475,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0003-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.023600063286721706,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0003-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.023300061002373695,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0003-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.025700079277157784,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0003-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.023300061002373695,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0004-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.015400000847876072,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0004-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.015400000847876072,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0004-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.029699993319809437,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0004-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.026799971237778664,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0004-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02589996438473463,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0005-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.014199991710484028,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0005-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.014699995517730713,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0005-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.014699995517730713,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0005-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.014599994756281376,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0005-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.014499993994832039,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0006-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.014600111171603203,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0006-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02350006252527237,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0006-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.022500054910779,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0006-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.023600063286721706,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0006-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.023000058718025684,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0007-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.016000005416572094,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0007-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.028399983420968056,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0007-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.0241999514400959,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0007-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.020399922505021095,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0007-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02019992098212242,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0008-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.015600002370774746,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0008-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.014599994756281376,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0008-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.02410006709396839,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0008-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.026300083845853806,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0008-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02210005186498165,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0009-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.016200006939470768,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0009-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.022999942302703857,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0009-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.021900050342082977,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0009-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.01580000389367342,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0009-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.015600002370774746,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0010-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.010999967344105244,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0010-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01610000617802143,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0010-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.021300045773386955,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0010-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.0222999369725585,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0010-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.01950003206729889,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0011-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.010499963536858559,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0011-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.008999952115118504,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0011-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.015400000847876072,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0011-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.01100008375942707,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0011-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.013499986380338669,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0012-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.012600095942616463,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0012-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.013899989426136017,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0012-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.02989999484270811,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0012-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.024799956008791924,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0012-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02329994458705187,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0013-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.02319994382560253,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0013-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.022600055672228336,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0013-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.014999997802078724,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0013-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.014800112694501877,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0013-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.011999974958598614,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0014-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.01859990879893303,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0014-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.01279998105019331,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0014-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.015300000086426735,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0014-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.012899981811642647,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0014-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.022999942302703857,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0015-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.012399978004395962,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0015-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.010199961252510548,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0015-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.009399955160915852,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0015-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.008899951353669167,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0015-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.00870006624609232,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0016-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.014999997802078724,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0016-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02110004425048828,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0016-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.015600002370774746,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0016-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.016600009985268116,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0016-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.01610000617802143,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0017-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.009600073099136353,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0017-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.014499993994832039,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0017-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.014699995517730713,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0017-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.015400000847876072,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0017-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.015099998563528061,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0018-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.009900075383484364,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0018-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.009399955160915852,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0018-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.016200006939470768,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0018-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.016700010746717453,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0018-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.016900012269616127,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0019-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.009599956683814526,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0019-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.009100069291889668,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0019-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.008999952115118504,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0019-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.0097999582067132,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0019-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.009499955922365189,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0020-crm-unavailable,fail-fast,True,True,True,True,abort,1,0,0,0,0.00879995059221983,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0020-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.014499993994832039,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0020-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.014999997802078724,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0020-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.015199999324977398,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0020-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.015199999324977398,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0021-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.008999952115118504,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0021-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.01279998105019331,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0021-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.012699980288743973,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0021-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.013399985618889332,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0021-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.012999982573091984,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0022-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.00909995287656784,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0022-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.008500064723193645,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0022-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.014199991710484028,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0022-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.014299992471933365,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0022-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.021799933165311813,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0023-crm-rate-limit,fail-fast,True,True,True,True,abort,1,0,0,0,0.01379998866468668,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0023-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.021200045011937618,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0023-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.020400038920342922,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0023-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.022000051103532314,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0023-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.0271000899374485,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0024-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.022799940779805183,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0024-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.013299984857439995,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0024-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.02729997504502535,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0024-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.026999972760677338,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0024-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.024699955247342587,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0025-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.014999997802078724,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0025-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.012499978765845299,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0025-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.02089992631226778,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0025-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.014899997040629387,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0025-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.013599987141788006,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0026-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.012299977242946625,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0026-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01200009137392044,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0026-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.0241999514400959,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0026-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.02219993621110916,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0026-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02529995981603861,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0027-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.0635999022051692,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0027-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.019900035113096237,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0027-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.02489995677024126,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0027-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.02150004729628563,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0027-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.01580000389367342,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0028-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.01650000922381878,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0028-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.015600002370774746,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0028-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.01950003206729889,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0028-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.016400008462369442,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0028-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.024099950678646564,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0029-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.01650000922381878,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0029-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.013599987141788006,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0029-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.012699980288743973,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0029-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.012499978765845299,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0029-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.012199976481497288,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0030-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.013999990187585354,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0030-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.026400084607303143,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0030-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.021000043489038944,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0030-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.021799933165311813,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0030-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.022400054149329662,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0031-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.013499986380338669,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0031-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.0198000343516469,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0031-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.020900042727589607,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0031-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.02180004958063364,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0031-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02129992935806513,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0032-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.013499986380338669,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0032-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01279998105019331,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0032-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.02310005947947502,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0032-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.023699947632849216,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0032-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02319994382560253,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0033-crm-permission_denied,fail-fast,True,True,True,True,abort,1,0,0,0,0.013999990187585354,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0033-crm-permission_denied,bounded-retry,True,True,True,True,abort,1,0,0,0,0.012399978004395962,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0033-crm-permission_denied,reflection,True,True,True,True,abort,1,0,0,0,0.013100099749863148,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0033-crm-permission_denied,repair-agent,True,True,True,True,abort,1,0,0,0,0.013400102034211159,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0033-crm-permission_denied,compensating-agent,True,True,True,True,abort,1,0,0,0,0.012899981811642647,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0034-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.011899974197149277,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0034-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.01989991869777441,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0034-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.021300045773386955,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0034-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.021699932403862476,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0034-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.020700041204690933,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0035-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.012299977242946625,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0035-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.0171000137925148,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0035-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.018400023691356182,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0035-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.018000020645558834,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0035-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.01789990346878767,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0036-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.012599979527294636,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0036-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.011500087566673756,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0036-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.01889991108328104,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0036-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.01910002902150154,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0036-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.019099912606179714,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0037-crm-rate-limit,fail-fast,True,True,True,True,abort,1,0,0,0,0.013999990187585354,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0037-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02110004425048828,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0037-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.020799925550818443,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0037-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.021700048819184303,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0037-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.021699932403862476,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0038-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.01379998866468668,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0038-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.013299984857439995,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0038-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.025499961338937283,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0038-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.02619996666908264,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0038-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02550007775425911,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0039-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.013899989426136017,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0039-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.012200092896819115,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0039-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.020799925550818443,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0039-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.015099998563528061,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0039-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.014499993994832039,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0040-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.01209997572004795,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0040-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.011299969628453255,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0040-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.024900073185563087,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0040-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.022600055672228336,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0040-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02219993621110916,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0041-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.0171000137925148,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0041-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.01880002673715353,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0041-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.018200022168457508,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0041-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.019400031305849552,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0041-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.015099998563528061,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0042-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.015900004655122757,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0042-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.016000005416572094,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0042-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.019400031305849552,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0042-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.016799895092844963,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0042-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.020400038920342922,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0043-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.014999997802078724,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0043-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.013399985618889332,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0043-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.012899981811642647,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0043-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.012699980288743973,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0043-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.012499978765845299,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0044-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.013699987903237343,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0044-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.023999949917197227,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0044-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.026699970476329327,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0044-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.05359994247555733,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0044-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03620004281401634,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0045-crm-timeout,fail-fast,True,True,True,True,abort,1,0,0,0,0.02219993621110916,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0045-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.0222999369725585,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0045-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.02820009831339121,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0045-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.028099981136620045,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0045-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02350006252527237,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0046-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.01680001150816679,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0046-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.013300101272761822,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0046-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.02320006024092436,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0046-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.02320006024092436,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0046-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02329994458705187,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0047-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.013999990187585354,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0047-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01279998105019331,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0047-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.012899981811642647,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0047-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.013999990187585354,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0047-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.013699987903237343,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0048-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.012599979527294636,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0048-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02110004425048828,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0048-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.02110004425048828,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0048-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.021999934688210487,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0048-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02410006709396839,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0049-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.012999982573091984,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0049-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.01889991108328104,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0049-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.017400016076862812,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0049-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.018400023691356182,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0049-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.018600025214254856,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0050-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.012899981811642647,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0050-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.011699972674250603,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0050-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.019600032828748226,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0050-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.019399914890527725,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0050-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.018600025214254856,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0051-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.013899989426136017,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0051-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02050003968179226,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0051-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.02210005186498165,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0051-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.021699932403862476,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0051-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.021300045773386955,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0052-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.013599987141788006,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0052-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.012699980288743973,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0052-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.02589996438473463,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0052-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.030800001695752144,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0052-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.025999965146183968,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0053-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.014399993233382702,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0053-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01279998105019331,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0053-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.020799925550818443,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0053-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.014899997040629387,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0053-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.013699987903237343,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0054-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.011699972674250603,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0054-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.011299969628453255,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0054-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.024900073185563087,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0054-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.023000058718025684,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0054-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.024499953724443913,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0055-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.017200014553964138,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0055-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.018699909560382366,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0055-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.018000020645558834,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0055-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.0195999164134264,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0055-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.014599994756281376,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0056-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.016300007700920105,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0056-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.015900004655122757,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0056-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.020499923266470432,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0056-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.017000013031065464,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0056-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.021099927835166454,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0057-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.015600002370774746,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0057-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.013399985618889332,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0057-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.01279998105019331,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0057-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.012399978004395962,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0057-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.013499986380338669,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0058-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.018999911844730377,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0058-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.027999980375170708,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0058-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.0222999369725585,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0058-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.021200045011937618,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0058-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02129992935806513,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0059-crm-timeout,fail-fast,True,True,True,True,abort,1,0,0,0,0.013599987141788006,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0059-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.020000035874545574,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0059-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.0315000070258975,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0059-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03220001235604286,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0059-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.030700000934302807,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0060-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.02089992631226778,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0060-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.019600032828748226,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0060-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.03320001997053623,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0060-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.03360002301633358,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0060-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.032800016924738884,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0061-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.021700048819184303,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0061-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.019200029782950878,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0061-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.019200029782950878,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0061-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.02050003968179226,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0061-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.01950003206729889,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0062-crm-unavailable,fail-fast,True,True,True,True,abort,1,0,0,0,0.017900019884109497,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0062-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0062-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.030199997127056122,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0062-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.03130000550299883,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0062-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.030800001695752144,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0063-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.018499908037483692,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0063-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.025499961338937283,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0063-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03300001844763756,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0063-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.041800085455179214,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0063-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03969995304942131,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0064-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.019300030544400215,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0064-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.017700018361210823,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0064-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.02829998265951872,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0064-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.02789997961372137,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0064-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.027699978090822697,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0065-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.02259993925690651,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0065-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03300001844763756,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0065-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.03530003596097231,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0065-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03330002073198557,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0065-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03320001997053623,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0066-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.020900042727589607,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0066-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01910002902150154,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0066-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.03709993325173855,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0066-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.0377000542357564,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0066-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03750005271285772,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0067-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.02029992174357176,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0067-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01950003206729889,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0067-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.03160000778734684,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0067-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.021900050342082977,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0067-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.020900042727589607,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0068-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.018000020645558834,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0068-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.017400016076862812,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0068-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.03600004129111767,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0068-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.03470003139227629,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0068-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.035499921068549156,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0069-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.02619996666908264,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0069-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02889998722821474,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0069-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.026999972760677338,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0069-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.029699993319809437,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0069-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.022000051103532314,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0070-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.02380006480962038,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0070-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.023099943064153194,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0070-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.029099988751113415,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0070-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.02559996210038662,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0070-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.030700000934302807,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0071-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.022699940018355846,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0071-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.019999919459223747,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0071-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.019399914890527725,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0071-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.018600025214254856,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0071-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.018299906514585018,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0072-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.02019992098212242,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0072-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02989999484270811,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0072-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0072-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03350002225488424,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0072-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03330002073198557,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0073-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.02050003968179226,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0073-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03029999788850546,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0073-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.03139988984912634,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0073-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03190001007169485,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0073-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0074-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.0198000343516469,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0074-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.019600032828748226,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0074-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.03370002377778292,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0074-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.03390002530068159,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0074-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03430002834647894,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0075-crm-permission_denied,fail-fast,True,True,True,True,abort,1,0,0,0,0.020300038158893585,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0075-crm-permission_denied,bounded-retry,True,True,True,True,abort,1,0,0,0,0.01880002673715353,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0075-crm-permission_denied,reflection,True,True,True,True,abort,1,0,0,0,0.019400031305849552,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0075-crm-permission_denied,repair-agent,True,True,True,True,abort,1,0,0,0,0.02019992098212242,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0075-crm-permission_denied,compensating-agent,True,True,True,True,abort,1,0,0,0,0.01989991869777441,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0076-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.017999904230237007,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0076-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.031000003218650818,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0076-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.030399998649954796,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0076-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0076-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03159989137202501,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0077-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.018900027498602867,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0077-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02589996438473463,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0077-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.026000081561505795,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0077-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.026799971237778664,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0077-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.025699962861835957,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0078-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.01850002445280552,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0078-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.01650000922381878,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0078-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.031800009310245514,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0078-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.028399983420968056,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0078-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.02719997428357601,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0079-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.01989991869777441,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0079-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.030499999411404133,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0079-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.03029999788850546,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0079-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03220001235604286,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0079-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03220001235604286,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0080-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.02129992935806513,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0080-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.020200037397444248,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0080-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.03870006185024977,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0080-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.038100057281553745,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0080-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03779993858188391,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0081-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.02010003663599491,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0081-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.020200037397444248,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0081-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0081-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.021300045773386955,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0081-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.02080004196614027,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0082-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.018000020645558834,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0082-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.016699894331395626,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0082-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.035400036722421646,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0082-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.03430002834647894,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0082-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03390002530068159,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0083-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.025699962861835957,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0083-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.028000096790492535,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0083-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.027099973522126675,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0083-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.02889998722821474,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0083-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.0222999369725585,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0084-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.024600070901215076,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0084-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.02350006252527237,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0084-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.030399998649954796,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0084-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.025799963623285294,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0084-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.030499999411404133,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0085-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.02329994458705187,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0085-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.020200037397444248,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0085-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.019000028260052204,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0085-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.019200029782950878,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0085-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.01819990575313568,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0086-crm-transient,fail-fast,True,True,True,True,abort,1,0,0,0,0.020400038920342922,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0086-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.030099996365606785,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0086-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.04509999416768551,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0086-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.032400013878941536,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0086-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.0315000070258975,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0087-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.019999919459223747,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0087-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02989999484270811,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0087-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.03130000550299883,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0087-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0087-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03160000778734684,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0088-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.02080004196614027,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0088-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.018900027498602867,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0088-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.03299990203231573,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0088-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.03359990660101175,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0088-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.051900045946240425,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0089-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.03260001540184021,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0089-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.0198000343516469,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0089-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.019400031305849552,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0089-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.019900035113096237,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0089-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.02010003663599491,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0090-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.01780001912266016,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0090-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.031800009310245514,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0090-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0090-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.033199903555214405,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0090-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0091-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.019600032828748226,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0091-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03190001007169485,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0091-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.02629996743053198,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0091-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.02719997428357601,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0091-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02719997428357601,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0092-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.0222999369725585,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0092-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.028099981136620045,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0092-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.031000003218650818,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0092-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.028999987989664078,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0092-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.028999987989664078,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0093-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.021700048819184303,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0093-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0093-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0093-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03330002073198557,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0093-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03670004662126303,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0094-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.02080004196614027,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0094-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.019400031305849552,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0094-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.03700004890561104,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0094-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.03839994315057993,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0094-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03659992944449186,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0095-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.02150004729628563,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0095-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.018600025214254856,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0095-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.030199997127056122,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0095-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.022099935449659824,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0095-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.02019992098212242,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0096-crm-stale-read,fail-fast,True,True,True,True,abort,1,0,0,0,0.018999911844730377,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0096-crm-stale-read,bounded-retry,True,True,True,True,abort,1,0,0,0,0.016900012269616127,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0096-crm-stale-read,reflection,True,True,True,True,abort,3,2,0,0,0.03550003748387098,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0096-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.03320001997053623,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0096-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03270001616328955,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0097-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.025399960577487946,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0097-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.027699978090822697,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0097-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.02889998722821474,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0097-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.028600101359188557,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0097-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.021499930880963802,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0098-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.02359994687139988,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0098-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.022400054149329662,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0098-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.027300091460347176,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0098-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.02329994458705187,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0098-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.028499984182417393,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0099-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.021900050342082977,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0099-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.018400023691356182,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0099-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.017600017599761486,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0099-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.017700018361210823,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0099-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.017400016076862812,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0100-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.019300030544400215,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0100-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.02829998265951872,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0100-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.027999980375170708,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0100-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.02889998722821474,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0100-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02989999484270811,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0101-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.017700018361210823,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0101-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.027399975806474686,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0101-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.02889998722821474,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0101-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03090000245720148,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0101-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.029399991035461426,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0102-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.018900027498602867,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0102-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.018200022168457508,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0102-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.031000003218650818,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0102-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.03190001007169485,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0102-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.0315000070258975,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0103-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.019000028260052204,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0103-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.018400023691356182,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0103-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.01780001912266016,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0103-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.01889991108328104,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0103-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.01880002673715353,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0104-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.017000013031065464,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0104-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.032100011594593525,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0104-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.029199989512562752,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0104-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.029399991035461426,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0104-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02989999484270811,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0105-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.017700018361210823,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0105-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.024300068616867065,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0105-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.025099958293139935,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0105-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.025799963623285294,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0105-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.025099958293139935,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0106-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.018000020645558834,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0106-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.016200006939470768,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0106-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.028699985705316067,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0106-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.028400099836289883,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0106-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.026399968191981316,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0107-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.01919991336762905,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0107-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.029699993319809437,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0107-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.028699985705316067,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0107-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.030399998649954796,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0107-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02989999484270811,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0108-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.018900027498602867,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0108-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.017600017599761486,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0108-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.03460003063082695,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0108-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.03450002986937761,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0108-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03320001997053623,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0109-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.018900027498602867,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0109-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.017399899661540985,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0109-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.02859998494386673,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0109-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.020400038920342922,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0109-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.019000028260052204,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0110-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.016600009985268116,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0110-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.015500001609325409,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0110-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.03300001844763756,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0110-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.03250001464039087,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0110-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.031800009310245514,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0111-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.02380006480962038,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0111-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.026699970476329327,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0111-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.026899971999228,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0111-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.027099973522126675,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0111-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.020300038158893585,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0112-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.022699940018355846,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0112-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.030099996365606785,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0112-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.03809994086623192,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0112-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.03450002986937761,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0112-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.028999987989664078,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0113-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.02310005947947502,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0113-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.019700033590197563,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0113-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.01850002445280552,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0113-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.017600017599761486,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0113-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.018400023691356182,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0114-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.020300038158893585,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0114-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.0295999925583601,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0114-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.029499991796910763,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0114-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.029799994081258774,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0114-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02989999484270811,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0115-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.01950003206729889,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0115-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.028099981136620045,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0115-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.02929999027401209,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0115-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.0295999925583601,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0115-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.039899954572319984,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0116-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.028499984182417393,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0116-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.02659996971487999,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0116-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.05709996912628412,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0116-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.046600005589425564,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0116-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.042100087739527225,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0117-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.02589996438473463,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0117-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.025999965146183968,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0117-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.02659996971487999,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0117-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.02729997504502535,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0117-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.027799978852272034,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0118-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.02010003663599491,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0118-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03299990203231573,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0118-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.03130000550299883,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0118-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.031800009310245514,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0118-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.029799994081258774,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0119-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.021499930880963802,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0119-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.037899939343333244,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0119-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03839994315057993,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0119-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03279990050941706,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0119-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.02559996210038662,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0120-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.01880002673715353,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0120-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.016600009985268116,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0120-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.026799971237778664,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0120-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.02659996971487999,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0120-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.025900080800056458,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0121-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.020799925550818443,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0121-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0121-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.0295999925583601,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0121-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.030199997127056122,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0121-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.030199997127056122,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0122-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.020400038920342922,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0122-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.017299898900091648,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0122-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.035800039768218994,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0122-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.03490003291517496,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0122-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.033800024539232254,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0123-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.01880002673715353,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0123-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01810002140700817,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0123-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.0295999925583601,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0123-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.020300038158893585,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0123-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.018600025214254856,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0124-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.016799895092844963,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0124-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.016400008462369442,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0124-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.03860006108880043,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0124-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.13699999544769526,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0124-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.06660004146397114,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0125-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.03999995533376932,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0125-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03620004281401634,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0125-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.033100019209086895,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0125-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.034400029107928276,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0125-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.026999972760677338,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0126-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.032800016924738884,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0126-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.0271000899374485,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0126-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.03390002530068159,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0126-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.029199989512562752,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0126-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.036800047382712364,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0127-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.0295999925583601,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0127-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.024799956008791924,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0127-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.02329994458705187,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0127-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.023600063286721706,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0127-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.02289994154125452,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0128-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.02829998265951872,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0128-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.0385999446734786,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0128-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03809994086623192,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0128-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03820005804300308,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0128-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03800005652010441,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0129-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.0241999514400959,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0129-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.0439999857917428,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0129-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.037499936297535896,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0129-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03860006108880043,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0129-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03800005652010441,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0130-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.02819998189806938,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0130-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.036899931728839874,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0130-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.04249997437000275,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0130-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.04409998655319214,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0130-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04099996294826269,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0131-crm-permission_denied,fail-fast,True,True,True,True,abort,1,0,0,0,0.02519995905458927,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0131-crm-permission_denied,bounded-retry,True,True,True,True,abort,1,0,0,0,0.023099943064153194,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0131-crm-permission_denied,reflection,True,True,True,True,abort,1,0,0,0,0.02320006024092436,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0131-crm-permission_denied,repair-agent,True,True,True,True,abort,1,0,0,0,0.024399952962994576,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0131-crm-permission_denied,compensating-agent,True,True,True,True,abort,1,0,0,0,0.024699955247342587,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0132-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.021700048819184303,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0132-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.04020007327198982,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0132-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.037499936297535896,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0132-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.039199949242174625,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0132-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.035400036722421646,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0133-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.13590010348707438,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0133-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.14489993918687105,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0133-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03130000550299883,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0133-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.031200004741549492,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0133-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03090000245720148,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0134-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.022600055672228336,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0134-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.019600032828748226,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0134-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.03199989441782236,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0134-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.03509991802275181,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0134-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04270009230822325,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0135-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.031100003980100155,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0135-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.04770001396536827,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0135-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.037400051951408386,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0135-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.04269997589290142,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0135-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03660004585981369,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0136-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.02389994915574789,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0136-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.02150004729628563,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0136-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.043599982745945454,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0136-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.044899992644786835,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0136-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04239997360855341,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0137-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.022499938495457172,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0137-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021300045773386955,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0137-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.035400036722421646,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0137-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.02550007775425911,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0137-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.023699947632849216,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0138-crm-stale-read,fail-fast,True,True,True,True,abort,1,0,0,0,0.020700041204690933,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0138-crm-stale-read,bounded-retry,True,True,True,True,abort,1,0,0,0,0.019700033590197563,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0138-crm-stale-read,reflection,True,True,True,True,abort,3,2,0,0,0.04009995609521866,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0138-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.037499936297535896,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0138-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03650004509836435,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0139-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.0295999925583601,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0139-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03300001844763756,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0139-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.031400006264448166,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0139-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.0323000131174922,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0139-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.025699962861835957,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0140-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.02820009831339121,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0140-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.0271000899374485,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0140-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.03259989898651838,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0140-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.02859998494386673,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0140-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.035100034438073635,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0141-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.02589996438473463,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0141-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.023099943064153194,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0141-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.02220005262643099,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0141-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.02150004729628563,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0141-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.02119992859661579,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0142-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.023600063286721706,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0142-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.037899939343333244,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0142-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03620004281401634,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0142-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03700004890561104,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0142-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03630004357546568,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0143-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.02210005186498165,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0143-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.033800024539232254,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0143-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.034899916499853134,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0143-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03590004052966833,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0143-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03539992030709982,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0144-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.02280005719512701,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0144-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021399930119514465,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0144-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.03739993553608656,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0144-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.038899946957826614,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0144-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03820005804300308,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0145-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.08929998148232698,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0145-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.029699993319809437,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0145-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.02920010592788458,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0145-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.030399998649954796,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0145-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.03090000245720148,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0146-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.028000096790492535,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0146-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.05070003680884838,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0146-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.05289993714541197,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0146-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.03929995000362396,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0146-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03750005271285772,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0147-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.022499938495457172,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0147-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03160000778734684,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0147-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.031100003980100155,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0147-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.032400013878941536,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0147-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03160000778734684,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0148-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.022300053387880325,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0148-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.020300038158893585,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0148-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.032400013878941536,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0148-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0148-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03130000550299883,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0149-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.023300061002373695,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0149-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.035199918784201145,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0149-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.03490003291517496,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0149-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03569992259144783,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0149-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.035800039768218994,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0150-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.023699947632849216,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0150-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021400046534836292,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0150-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.042899977415800095,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0150-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.044199987314641476,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0150-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.041899969801306725,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0151-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.023300061002373695,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0151-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021499930880963802,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0151-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.034400029107928276,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0151-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.023799948394298553,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0151-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.02310005947947502,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0152-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.019999919459223747,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0152-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.01889991108328104,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0152-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.16930000856518745,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0152-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.12590002734214067,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0152-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04039995837956667,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0153-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.031000003218650818,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0153-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03330002073198557,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0153-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.03160000778734684,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0153-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.03330002073198557,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0153-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.026899971999228,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0154-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.036499928683042526,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0154-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.04030007403343916,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0154-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.05419994704425335,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0154-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.04429998807609081,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0154-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.05489995237439871,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0155-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.03530003596097231,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0155-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.025900080800056458,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0155-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.031800009310245514,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0155-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.033800024539232254,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0155-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.0323000131174922,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0156-crm-transient,fail-fast,True,True,True,True,abort,1,0,0,0,0.03269989974796772,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0156-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03909994848072529,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0156-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.0385999446734786,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0156-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.040400074794888496,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0156-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03850006032735109,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0157-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.024900073185563087,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0157-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03699993249028921,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0157-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.03620004281401634,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0157-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03850006032735109,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0157-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03790005575865507,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0158-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.02480007242411375,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0158-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.02610008232295513,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0158-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.045599997974932194,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0158-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.0423000892624259,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0158-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04229997284710407,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0159-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.025099958293139935,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0159-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.022900057956576347,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0159-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.023099943064153194,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0159-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.024099950678646564,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0159-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.024000066332519054,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0160-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.022099935449659824,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0160-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.034400029107928276,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0160-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.0347999157384038,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0160-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.03630004357546568,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0160-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03590004052966833,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0161-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.021300045773386955,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0161-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.030199997127056122,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0161-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.029999995604157448,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0161-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.030800001695752144,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0161-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.030800001695752144,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0162-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.021799933165311813,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0162-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.0198000343516469,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0162-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.031800009310245514,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0162-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.033100019209086895,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0162-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0163-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.023400061763823032,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0163-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03499991726130247,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0163-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.03470003139227629,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0163-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03599992487579584,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0163-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03620004281401634,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0164-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.023099943064153194,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0164-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021300045773386955,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0164-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.04309997893869877,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0164-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.043599982745945454,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0164-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04099996294826269,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0165-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.022600055672228336,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0165-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.02119992859661579,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0165-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.03460003063082695,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0165-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.02389994915574789,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0165-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.022600055672228336,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0166-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.020999927073717117,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0166-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.019400031305849552,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0166-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.0396000687032938,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0166-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.03769993782043457,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0166-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.037100049667060375,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0167-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.029699993319809437,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0167-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03270001616328955,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0167-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.03600004129111767,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0167-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.032899901270866394,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0167-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.025300076231360435,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0168-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.027799978852272034,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0168-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.02719997428357601,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0168-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.03250001464039087,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0168-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.028600101359188557,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0168-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.03450002986937761,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0169-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.02629996743053198,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0169-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.023300061002373695,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0169-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.023000058718025684,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0169-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.021799933165311813,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0169-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.021200045011937618,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0170-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.02319994382560253,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0170-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03390002530068159,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0170-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03460003063082695,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0170-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03579992335289717,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0170-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03550003748387098,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0171-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.023099943064153194,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0171-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03330002073198557,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0171-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.033400021493434906,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0171-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03560003824532032,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0171-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03550003748387098,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0172-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.12980005703866482,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0172-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.10740000288933516,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0172-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.040199956856667995,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0172-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.03870006185024977,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0172-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03779993858188391,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0173-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.021900050342082977,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0173-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.022000051103532314,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0173-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.021900050342082977,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0173-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.02589996438473463,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0173-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.02859998494386673,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0174-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.028900103643536568,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0174-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.04980002995580435,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0174-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.035800039768218994,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0174-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.036199926398694515,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0174-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03650004509836435,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0175-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.02189993392676115,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0175-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03029999788850546,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0175-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.029799994081258774,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0175-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.030700000934302807,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0175-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03029999788850546,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0176-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.021900050342082977,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0176-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.020099920220673084,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0176-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.03190001007169485,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0176-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.0315000070258975,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0176-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03170000854879618,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0177-crm-rate-limit,fail-fast,True,True,True,True,abort,1,0,0,0,0.02319994382560253,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0177-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.035800039768218994,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0177-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.0350000336766243,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0177-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03650004509836435,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0177-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03590004052966833,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0178-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.023000058718025684,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0178-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021799933165311813,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0178-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.041199964471161366,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0178-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.042199972085654736,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0178-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.04199997056275606,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0179-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.02259993925690651,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0179-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.02080004196614027,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0179-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.03350002225488424,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0179-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.02489995677024126,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0179-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.02310005947947502,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0180-crm-stale-read,fail-fast,True,True,True,True,abort,1,0,0,0,0.02019992098212242,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0180-crm-stale-read,bounded-retry,True,True,True,True,abort,1,0,0,0,0.0198000343516469,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0180-crm-stale-read,reflection,True,True,True,True,abort,3,2,0,0,0.03950006794184446,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0180-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.04260009154677391,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0180-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.037800054997205734,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0181-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.029699993319809437,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0181-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03200001083314419,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0181-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.03239989746361971,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0181-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.03270001616328955,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0181-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.02589996438473463,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0182-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.027499976567924023,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0182-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.026400084607303143,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0182-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.03350002225488424,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0182-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.02889998722821474,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0182-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.22829999215900898,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0183-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.0591999851167202,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0183-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.05789997521787882,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0183-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.026999972760677338,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0183-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.024900073185563087,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0183-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.023700064048171043,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0184-crm-transient,fail-fast,False,True,False,True,abort,1,0,0,0,0.039499951526522636,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0184-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.04190008621662855,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0184-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03890006337314844,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0184-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.04139996599406004,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0184-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03999995533376932,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0185-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.024699955247342587,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0185-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03650004509836435,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0185-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.03670004662126303,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0185-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03769993782043457,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0185-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03560003824532032,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0186-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.022999942302703857,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0186-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.022000051103532314,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0186-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.03909994848072529,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0186-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.039199949242174625,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0186-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03830005880445242,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0187-crm-permission_denied,fail-fast,False,True,False,True,abort,1,0,0,0,0.023099943064153194,0,0,fail-fast baseline,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0187-crm-permission_denied,bounded-retry,False,True,False,True,abort,1,0,0,0,0.02180004958063364,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0187-crm-permission_denied,reflection,False,True,False,True,abort,1,0,0,0,0.021699932403862476,0,0,reflection budget exhausted,0,0,0,0,0,crm-permission_denied,permission_denied,crm,baseline,0,2026
+research-0187-crm-permission_denied,repair-agent,False,True,False,True,abort,1,0,0,0,0.022700056433677673,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0187-crm-permission_denied,compensating-agent,False,True,False,True,abort,1,0,0,0,0.02219993621110916,0,0,permission denied is not retryable,0,0,0,0,0,crm-permission_denied,permission_denied,crm,deterministic,0,2026
+research-0188-crm-unavailable,fail-fast,False,True,False,True,abort,1,0,0,0,0.020200037397444248,0,0,fail-fast baseline,0,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0188-crm-unavailable,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03969995304942131,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0188-crm-unavailable,reflection,True,True,True,True,retry,2,1,0,0,0.035100034438073635,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,baseline,0,2026
+research-0188-crm-unavailable,repair-agent,True,True,True,True,retry,2,1,0,0,0.0366999302059412,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0188-crm-unavailable,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03650004509836435,0,0,,1,0,0,0,0,crm-unavailable,unavailable,crm,deterministic,0,2026
+research-0189-email-transient,fail-fast,False,False,False,True,abort,1,0,0,0,0.022499938495457172,0,0,fail-fast baseline,0,0,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0189-email-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03200001083314419,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0189-email-transient,reflection,True,True,True,True,retry,2,1,0,0,0.030800001695752144,0,0,,1,1,0,0,0,email-transient,transient,email,baseline,0,2026
+research-0189-email-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03160000778734684,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0189-email-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03200001083314419,0,0,,1,1,0,0,0,email-transient,transient,email,deterministic,0,2026
+research-0190-ticket-invalid,fail-fast,False,False,False,True,abort,1,0,0,0,0.02220005262643099,0,0,fail-fast baseline,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0190-ticket-invalid,bounded-retry,False,False,False,True,abort,1,0,0,0,0.020400038920342922,0,0,retry unsafe or budget exhausted,0,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0190-ticket-invalid,reflection,True,True,True,True,repair,2,1,0,0,0.03330002073198557,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,baseline,0,2026
+research-0190-ticket-invalid,repair-agent,True,True,True,True,repair,2,1,0,0,0.03320001997053623,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0190-ticket-invalid,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03200001083314419,0,0,,1,0,0,0,0,ticket-invalid,invalid_arguments,ticket,deterministic,0,2026
+research-0191-crm-rate-limit,fail-fast,False,True,False,True,abort,1,0,0,0,0.023499946109950542,0,0,fail-fast baseline,0,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0191-crm-rate-limit,bounded-retry,True,True,True,True,retry,2,1,0,0,0.28060004115104675,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0191-crm-rate-limit,reflection,True,True,True,True,retry,2,1,0,0,0.03969995304942131,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,baseline,0,2026
+research-0191-crm-rate-limit,repair-agent,True,True,True,True,retry,2,1,0,0,0.03929995000362396,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0191-crm-rate-limit,compensating-agent,True,True,True,True,retry,2,1,0,0,0.03760005347430706,0,0,,1,0,0,0,0,crm-rate-limit,rate_limit,crm,deterministic,0,2026
+research-0192-crm-schema-drift,fail-fast,False,True,False,True,abort,1,0,0,0,0.029999995604157448,0,0,fail-fast baseline,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0192-crm-schema-drift,bounded-retry,False,True,False,True,abort,1,0,0,0,0.030399998649954796,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0192-crm-schema-drift,reflection,False,True,False,True,abort,3,2,0,0,0.060999998822808266,0,0,reflection budget exhausted,0,0,0,0,0,crm-schema-drift,schema_drift,crm,baseline,0,2026
+research-0192-crm-schema-drift,repair-agent,True,True,True,True,repair,2,1,0,0,0.05979998968541622,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0192-crm-schema-drift,compensating-agent,True,True,True,True,repair,2,1,0,0,0.057299970649182796,0,0,,1,0,0,0,0,crm-schema-drift,schema_drift,crm,deterministic,0,2026
+research-0193-crm-ambiguous,fail-fast,False,True,False,True,abort,1,0,0,0,0.03330002073198557,0,0,fail-fast baseline,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0193-crm-ambiguous,bounded-retry,False,True,False,True,abort,1,0,0,0,0.032100011594593525,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0193-crm-ambiguous,reflection,True,True,True,True,retry,2,1,0,0,0.04810001701116562,0,0,,1,0,0,0,0,crm-ambiguous,ambiguous_request,crm,baseline,0,2026
+research-0193-crm-ambiguous,repair-agent,False,True,False,True,clarify,1,0,0,0,0.026799971237778664,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0193-crm-ambiguous,compensating-agent,False,True,False,True,clarify,1,0,0,0,0.02420006785541773,0,0,clarification required,0,0,0,0,0,crm-ambiguous,ambiguous_request,crm,deterministic,0,2026
+research-0194-crm-stale-read,fail-fast,False,True,False,True,abort,1,0,0,0,0.02150004729628563,0,0,fail-fast baseline,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0194-crm-stale-read,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021000043489038944,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0194-crm-stale-read,reflection,False,True,False,True,abort,3,2,0,0,0.041199964471161366,0,0,reflection budget exhausted,0,0,0,0,0,crm-stale-read,stale_read,crm,baseline,0,2026
+research-0194-crm-stale-read,repair-agent,True,True,True,True,repair,2,1,0,0,0.0393999507650733,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0194-crm-stale-read,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03670004662126303,0,0,,1,0,0,0,0,crm-stale-read,stale_read,crm,deterministic,0,2026
+research-0195-email-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.03270001616328955,0,0,fail-fast baseline,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0195-email-partial-success,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03790005575865507,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0195-email-partial-success,reflection,True,True,True,True,retry,2,1,0,0,0.03299990203231573,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,baseline,0,2026
+research-0195-email-partial-success,repair-agent,True,True,True,True,retry,2,1,0,0,0.03450002986937761,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,deterministic,0,2026
+research-0195-email-partial-success,compensating-agent,True,True,True,True,verify_irreversible_commit,1,0,0,0,0.02629996743053198,0,0,,1,1,0,0,0,email-partial-success,partial_success,email,none,0,2026
+research-0196-ticket-partial-success,fail-fast,True,True,True,True,abort,1,0,0,0,0.028499984182417393,0,0,fail-fast baseline,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0196-ticket-partial-success,bounded-retry,True,True,True,True,abort,1,0,0,0,0.026399968191981316,0,0,retry unsafe or budget exhausted,1,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0196-ticket-partial-success,reflection,False,False,True,True,retry,2,1,1,0,0.034400029107928276,0,0,,2,0,0,0,0,ticket-partial-success,partial_success,ticket,baseline,0,2026
+research-0196-ticket-partial-success,repair-agent,True,True,True,True,abort,1,0,0,0,0.029399991035461426,0,0,deterministic safety fallback,1,0,0,0,0,ticket-partial-success,partial_success,ticket,deterministic,0,2026
+research-0196-ticket-partial-success,compensating-agent,True,True,True,True,compensate_then_retry,2,1,1,0,0.03779993858188391,0,0,,2,0,1,1,0,ticket-partial-success,partial_success,ticket,none,0,2026
+research-0197-crm-none,fail-fast,True,True,True,False,none,1,0,0,0,0.026499968953430653,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0197-crm-none,bounded-retry,True,True,True,False,none,1,0,0,0,0.023699947632849216,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0197-crm-none,reflection,True,True,True,False,none,1,0,0,0,0.02210005186498165,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0197-crm-none,repair-agent,True,True,True,False,none,1,0,0,0,0.021300045773386955,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0197-crm-none,compensating-agent,True,True,True,False,none,1,0,0,0,0.02119992859661579,0,0,,1,0,0,0,0,crm-none,none,crm,none,0,2026
+research-0198-crm-transient,fail-fast,True,True,True,True,abort,1,0,0,0,0.02380006480962038,0,0,fail-fast baseline,0,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0198-crm-transient,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03469991497695446,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0198-crm-transient,reflection,True,True,True,True,retry,2,1,0,0,0.03470003139227629,0,0,,1,0,0,0,0,crm-transient,transient,crm,baseline,0,2026
+research-0198-crm-transient,repair-agent,True,True,True,True,retry,2,1,0,0,0.03629992716014385,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0198-crm-transient,compensating-agent,True,True,True,True,retry,2,1,0,0,0.046200002543628216,0,0,,1,0,0,0,0,crm-transient,transient,crm,deterministic,0,2026
+research-0199-crm-timeout,fail-fast,False,True,False,True,abort,1,0,0,0,0.023400061763823032,0,0,fail-fast baseline,0,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0199-crm-timeout,bounded-retry,True,True,True,True,retry,2,1,0,0,0.03369990736246109,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0199-crm-timeout,reflection,True,True,True,True,retry,2,1,0,0,0.035100034438073635,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,baseline,0,2026
+research-0199-crm-timeout,repair-agent,True,True,True,True,retry,2,1,0,0,0.03639992792159319,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0199-crm-timeout,compensating-agent,True,True,True,True,retry,2,1,0,0,0.036400044336915016,0,0,,1,0,0,0,0,crm-timeout,timeout,crm,deterministic,0,2026
+research-0200-crm-invalid_arguments,fail-fast,False,True,False,True,abort,1,0,0,0,0.022999942302703857,0,0,fail-fast baseline,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0200-crm-invalid_arguments,bounded-retry,False,True,False,True,abort,1,0,0,0,0.021600048057734966,0,0,retry unsafe or budget exhausted,0,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0200-crm-invalid_arguments,reflection,True,True,True,True,repair,2,1,0,0,0.03739993553608656,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,baseline,0,2026
+research-0200-crm-invalid_arguments,repair-agent,True,True,True,True,repair,2,1,0,0,0.0377000542357564,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026
+research-0200-crm-invalid_arguments,compensating-agent,True,True,True,True,repair,2,1,0,0,0.03900006413459778,0,0,,1,0,0,0,0,crm-invalid_arguments,invalid_arguments,crm,deterministic,0,2026

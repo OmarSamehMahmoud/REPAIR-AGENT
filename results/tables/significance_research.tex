@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Paired comparisons of REPAIR-AGENT against each baseline. $p$ is an exact two-sided McNemar (binomial) test on discordant scenarios; $p_{\mathrm{Holm}}$ controls the family-wise error over the baselines. $p_{\mathrm{template}}$ re-runs the test after collapsing variants onto 14 source templates, and the bracketed counts are the template-level win/tie/loss; it is the only column free of pseudo-replication.}
+\label{tab:significance}
+\begin{tabular}{lcccccc}
+\toprule
+Baseline & W/T/L & $\Delta$ success & 95\% CI & $p$ & $p_{\mathrm{Holm}}$ & $p_{\mathrm{template}}$ \\
+\midrule
+Bounded retry & 54/146/0 & +27.0 & [+21.0, +33.0] & $<$0.001 & $<$0.001 & 0.125 (4/10/0) \\
+Compensating agent & 0/200/0 & +0.0 & [+0.0, +0.0] & 1.000 & 1.000 & 1.000 (0/14/0) \\
+Fail-fast & 116/84/0 & +58.0 & [+51.0, +64.5] & $<$0.001 & $<$0.001 & 0.004 (9/5/0) \\
+Reflection & 39/147/14 & +12.5 & [+5.5, +19.5] & $<$0.001 & 0.002 & 0.625 (3/10/1) \\
+\bottomrule
+\end{tabular}
+\end{table}

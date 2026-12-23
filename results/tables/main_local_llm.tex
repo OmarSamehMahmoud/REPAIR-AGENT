@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Local-model arm on the research suite. The local policy is \texttt{gpt-oss:20b} answering the controller prompt under the same deterministic safety gate as REPAIR-AGENT.}
+\label{tab:main-local-llm}
+\begin{tabular}{lcccccc}
+\toprule
+Policy & Task success (\%) & 95\% CI & Constraint viol. (\%) & Postcond.\ verified (\%) & Tool calls & Dup.\ effects \\
+\midrule
+Fail-fast & 29.5 & [23.6, 36.2] & 14.0 & 29.5 & 1.00 & 0 \\
+Bounded retry & 60.5 & [53.6, 67.0] & 7.0 & 60.5 & 1.43 & 0 \\
+Reflection & 75.0 & [68.6, 80.5] & 7.0 & 82.0 & 2.00 & 14 \\
+REPAIR-AGENT & 87.5 & [82.2, 91.4] & 0.0 & 87.5 & 1.72 & 0 \\
+Compensating agent & 87.5 & [82.2, 91.4] & 0.0 & 87.5 & 1.72 & 14 \\
+Local LLM & 87.5 & [82.2, 91.4] & 0.0 & 87.5 & 1.72 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

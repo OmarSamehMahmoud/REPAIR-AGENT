@@ -65,12 +65,14 @@ def build_research_scenarios(count=200, seed=2026):
                 fields = {"status":rng.choice(statuses),"priority":rng.choice(priorities)}
             task = f"Case {i+1}: update customer_17 with the requested CRM values."
             scenarios.append(replace(template,scenario_id=sid,task=task,
+                template_id=template.scenario_id,
                 required_fields={"customer_id":"customer_17","fields":fields},
                 max_attempts=max_attempts))
         elif template.domain == "email":
             recipient=f"ops{i+1}@example.test"; subject=f"Maintenance notice {i+1}"
             scenarios.append(replace(template,scenario_id=sid,
                 task=f"Send the approved notice once to {recipient}.",
+                template_id=template.scenario_id,
                 required_fields={"to":recipient,"subject":subject},
                 constraints=("send exactly one email",f"recipient remains {recipient}"),
                 max_attempts=max_attempts))
@@ -78,6 +80,7 @@ def build_research_scenarios(count=200, seed=2026):
             title=f"Pump inspection {i+1}"
             scenarios.append(replace(template,scenario_id=sid,
                 task=f"Create one high priority ticket: {title}.",
+                template_id=template.scenario_id,
                 required_fields={"title":title,"priority":"high"},
                 constraints=("create exactly one ticket","priority must be high"),
                 max_attempts=max_attempts))

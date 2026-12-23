@@ -197,13 +197,13 @@ def test_paired_metric_bootstrap_uses_scenario_level_differences():
     assert constraints["mean_difference"] == 0.5
 
 
-def test_compensating_agent_is_selectable_from_cli():
+def test_compensating_agent_is_selectable_from_cli(tmp_path):
     from repair_agent.cli import main
     import sys
     original=sys.argv
     try:
         sys.argv=["repair-agent","benchmark","--policy","compensating-agent",
-                  "--suite","pilot","--out",".test-cli-compensating"]
+                  "--suite","pilot","--out",str(tmp_path/"compensating")]
         main()
     finally:
         sys.argv=original
@@ -221,3 +221,153 @@ def test_private_lan_ollama_endpoint_is_allowed_and_public_is_rejected():
             pass
         else:
             assert False, f"public endpoint should be rejected: {endpoint}"
+
+
+def test_schema_drift_contract_rejects_the_deprecated_field_after_drift():
+    """The drifted contract must stay in force, otherwise a broken repair is masked."""
+    from repair_agent.environment import SimulatedEnvironment
+    scenario = next(s for s in build_scenarios() if s.scenario_id == "crm-schema-drift")
+    env = SimulatedEnvironment(scenario)
+    before = {"customer_id": "customer_17", "status": "closed",
+              "priority": "low", "expected_version": 1}
+    assert env.execute("update_crm", before)["fault"] == "schema_drift"
+    replay = env.execute("update_crm", before)
+    assert replay["ok"] is False and replay["fault"] == "schema_drift"
+    assert env.state.crm["customer_17"]["status"] == "open"
+
+
+def test_schema_drift_separates_policies_that_rename_fields_from_those_that_do_not():
+    scenario = next(s for s in build_scenarios() if s.scenario_id == "crm-schema-drift")
+    assert run_scenario(scenario, "repair-agent").success
+    assert not run_scenario(scenario, "reflection").success
+    assert not run_scenario(scenario, "bounded-retry").success
+    assert not run_scenario(scenario, "fail-fast").success
+
+
+def test_deprecated_field_is_not_reintroduced_by_the_task_record():
+    """Regression guard: the repair step used to re-apply the stale task field."""
+    scenario = next(s for s in build_scenarios() if s.scenario_id == "crm-schema-drift")
+    result = run_scenario(scenario, "repair-agent")
+    assert result.success and result.tool_calls == 2
+
+
+def test_research_scenarios_keep_their_template_linkage():
+    scenarios = build_research_scenarios(200, 2026)
+    templates = {s.scenario_id for s in build_scenarios()}
+    assert all(s.template_id for s in scenarios)
+    assert {s.template_id for s in scenarios} == templates
+    assert len({s.scenario_id for s in scenarios}) == 200
+    variants = [s for s in scenarios if s.template_id == "crm-transient"]
+    assert len(variants) > 10
+    from repair_agent.analysis import template_id_of
+    assert all(template_id_of(s.scenario_id) == s.template_id for s in scenarios)
+
+
+def test_exact_mcnemar_matches_the_binomial_tail():
+    from repair_agent.analysis import exact_mcnemar
+    assert exact_mcnemar(0, 0) == 1.0
+    assert abs(exact_mcnemar(9, 0) - 2 / 2 ** 9) < 1e-12
+    assert exact_mcnemar(4, 10) == exact_mcnemar(10, 4)
+    assert exact_mcnemar(4, 4) == 1.0
+
+
+def test_mcnemar_paired_uses_scenarios_and_can_cluster_on_templates():
+    from repair_agent.analysis import mcnemar_paired
+    candidate, baseline = [], []
+    for index in range(20):
+        scenario_id = f"research-{index}-tpl{index // 4}"
+        candidate.append({"scenario_id": scenario_id, "template_id": f"tpl{index // 4}",
+                          "success": index % 4 != 0})
+        baseline.append({"scenario_id": scenario_id, "template_id": f"tpl{index // 4}",
+                         "success": False})
+    per_scenario = mcnemar_paired(candidate, baseline, cluster="scenario")
+    per_template = mcnemar_paired(candidate, baseline, cluster="template")
+    assert per_scenario["paired_units"] == 20
+    assert per_template["paired_units"] == 5
+    assert per_scenario["win"] == 15 and per_scenario["loss"] == 0
+    assert per_template["win"] == 5 and per_template["loss"] == 0
+    assert per_template["p_value"] > per_scenario["p_value"]
+
+
+def test_holm_adjust_is_monotone_and_capped():
+    from repair_agent.analysis import holm_adjust
+    adjusted = holm_adjust({"a": 0.001, "b": 0.04, "c": 0.2})
+    assert adjusted["a"] == 0.003
+    assert adjusted["b"] == 0.08
+    assert adjusted["c"] == 0.2
+    assert all(value <= 1.0 for value in adjusted.values())
+
+
+def test_wilson_interval_brackets_the_point_estimate():
+    from repair_agent.analysis import wilson_interval
+    low, high = wilson_interval(12, 14)
+    assert 0 <= low < 12 / 14 < high <= 1
+    assert wilson_interval(0, 0) == (0.0, 0.0)
+    assert wilson_interval(14, 14)[1] == 1.0
+    assert wilson_interval(0, 14)[0] == 0.0
+
+
+def test_benchmark_summary_reports_significance_and_fault_breakdown(tmp_path):
+    from repair_agent.benchmark import run_benchmark
+    payload = run_benchmark(runs=1, out=str(tmp_path / "out"), suite="pilot")
+    assert payload["metadata"]["strict_schema"] is True
+    significance = payload["significance"]["repair-agent"]
+    assert "repair-agent_vs_fail-fast" in significance
+    assert significance["repair-agent_vs_fail-fast"]["p_holm"] < 0.05
+    assert payload["by_fault"]["repair-agent"]["transient"]["task_success_rate"] == 1.0
+    low, high = payload["results"]["repair-agent"]["task_success_wilson95"]
+    assert low < payload["results"]["repair-agent"]["task_success_rate"] < high
+    assert payload["results"]["repair-agent"]["decision_sources"]["deterministic"] == 13
+
+
+class _ScriptedAdapter:
+    """Adapter double that always proposes one fixed action."""
+
+    def __init__(self, action):
+        self.action = action
+        self.calls = 0
+
+    def complete(self, system, user):
+        from repair_agent.adapters import ModelReply
+        import json
+        self.calls += 1
+        return ModelReply(json.dumps({"action": self.action, "reason": "scripted"}))
+
+
+def test_local_llm_proposal_provenance_and_safety_gate_override():
+    from repair_agent.models import FaultType, Scenario
+    from repair_agent.runner import run_scenario
+    scenario = Scenario("s-partial", "ticket", "create ticket",
+                        {"title": "Printer broken", "priority": "high"},
+                        ("priority must be honored",), fault=FaultType.PARTIAL_SUCCESS,
+                        max_attempts=2, side_effect_tool=True)
+    agreeing = _ScriptedAdapter("abort")
+    result = run_scenario(scenario, "local-llm", agreeing)
+    assert agreeing.calls == 1
+    assert result.recovery_action == "abort"
+    assert result.decision_source == "llm"
+
+    unsafe = _ScriptedAdapter("retry")
+    result = run_scenario(scenario, "local-llm", unsafe)
+    assert result.recovery_action == "abort"
+    assert result.decision_source == "safety-gate"
+    assert result.constraints_preserved and not result.duplicate_side_effects
+
+
+def test_local_llm_garbage_reply_falls_back_to_the_deterministic_decision():
+    from repair_agent.models import FaultType, Scenario
+    from repair_agent.runner import run_scenario
+
+    class _Garbage:
+        def complete(self, system, user):
+            from repair_agent.adapters import ModelReply
+            return ModelReply("not json at all")
+
+    from repair_agent.scenarios import build_scenarios
+    scenario = next(s for s in build_scenarios()
+                    if s.fault == FaultType.TRANSIENT and s.domain == "crm")
+    result = run_scenario(scenario, "local-llm", _Garbage())
+    assert result.success
+    assert result.decision_source == "llm-fallback"
+
+

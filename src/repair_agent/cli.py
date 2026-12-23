@@ -24,7 +24,23 @@ def main():
     w.add_argument("--count",type=int,default=30)
     w.add_argument("--seed",type=int,default=2026)
     w.add_argument("--out",default="results-workflows")
+    f=sub.add_parser("figures")
+    f.add_argument("--results",default="results")
+    f.add_argument("--out",default="results/figures")
+    f.add_argument("--candidate",default="repair-agent")
+    t=sub.add_parser("tables")
+    t.add_argument("--results",default="results")
+    t.add_argument("--out",default="results/tables")
     args=p.parse_args()
+    if args.cmd=="figures":
+        from .figures import make_all
+        print(json.dumps([str(path) for path in
+                          make_all(args.results,args.out,candidate=args.candidate)],indent=2))
+        return
+    if args.cmd=="tables":
+        from .reporting import write_tables
+        print(json.dumps([str(path) for path in write_tables(args.results,args.out)],indent=2))
+        return
     if args.cmd=="workflow-benchmark":
         print(json.dumps(run_workflow_benchmark(args.count,args.seed,args.out),indent=2))
         return
@@ -45,7 +61,8 @@ def main():
         policies=[args.policy]
         use_llm=False
     result=run_benchmark(args.runs,args.out,policies,adapter,use_llm,
-                         suite=args.suite,templates=args.templates,seed=args.seed)
+                         suite=args.suite,templates=args.templates,seed=args.seed,
+                         model=args.model if use_llm else None)
     print(json.dumps(result,indent=2))
 
 if __name__=="__main__":

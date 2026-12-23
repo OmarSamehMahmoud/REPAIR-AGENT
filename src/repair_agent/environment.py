@@ -13,10 +13,12 @@ class ToolState:
 
 class SimulatedEnvironment:
     """Deterministic offline sandbox with injectable tool faults."""
-    def __init__(self, scenario: Scenario):
+    def __init__(self, scenario: Scenario, strict_schema: bool = True):
         self.scenario, self.state = scenario, ToolState()
+        self.strict_schema = strict_schema
         self.trace = []
         self._fault_fired = False
+        self._schema_drifted = False
 
     def _record_effect(self, tool: str, details: dict[str, Any], reversible: bool) -> str:
         operation_id = f"{tool}-{len(self.state.side_effect_ledger) + 1}"
@@ -60,8 +62,15 @@ class SimulatedEnvironment:
             if customer not in self.state.crm:
                 return {"ok": False, "fault": "not_found"}
             allowed = {"status", "priority", "urgency", "expected_version"}
+            if self._schema_drifted and self.strict_schema:
+                # The renamed contract stays in force for the rest of the run, so a
+                # policy that never renames the field cannot "succeed" by replaying
+                # the pre-drift payload. Without this the old field name silently
+                # keeps working and masks a broken repair step.
+                allowed = {"status", "urgency", "expected_version"}
             if set(arguments) - {"customer_id"} - allowed:
-                return {"ok": False, "fault": "schema_drift"}
+                return {"ok": False, "fault": "schema_drift",
+                        "field_map": {"priority": "urgency"}}
             if arguments.get("expected_version") != self.state.crm[customer]["_version"]:
                 return {"ok":False,"fault":"stale_read","current_version":self.state.crm[customer]["_version"]}
             before = {k: self.state.crm[customer].get(k) for k in ("status", "priority")}
@@ -115,6 +124,7 @@ class SimulatedEnvironment:
             if fault in (FaultType.TRANSIENT, FaultType.TIMEOUT, FaultType.UNAVAILABLE, FaultType.RATE_LIMIT):
                 return {"ok":False,"fault":fault.value,"retryable":True}
             if fault == FaultType.SCHEMA_DRIFT:
+                self._schema_drifted = True
                 return {"ok":False,"fault":fault.value,"retryable":False,
                         "field_map":{"priority":"urgency"}}
             if fault == FaultType.AMBIGUOUS_REQUEST:

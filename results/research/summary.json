@@ -1,0 +1,1446 @@
+{
+  "metadata": {
+    "suite": "research",
+    "scenario_count": 200,
+    "runs_per_scenario": 1,
+    "rows_per_policy": 200,
+    "seed": 2026,
+    "policies": [
+      "fail-fast",
+      "bounded-retry",
+      "reflection",
+      "repair-agent",
+      "compensating-agent"
+    ],
+    "strict_schema": true,
+    "local_model": null,
+    "warning": "Repeated runs of the same deterministic scenario are not independent samples."
+  },
+  "results": {
+    "fail-fast": {
+      "n": 200,
+      "task_success_rate": 0.295,
+      "task_success_wilson95": [
+        0.23613943856849148,
+        0.36158714524618774
+      ],
+      "constraint_violation_rate": 0.14,
+      "postcondition_verification_rate": 0.295,
+      "fault_detection_rate": 0.925,
+      "mean_tool_calls": 1,
+      "mean_recovery_attempts": 0,
+      "duplicate_side_effects": 0,
+      "unintended_side_effects": 0,
+      "mean_ledger_entries": 0.215,
+      "irreversible_effects": 14,
+      "compensated_effects": 0,
+      "mean_compensation_attempts": 0,
+      "compensation_failures": 0,
+      "mean_latency_ms": 0.02283799520228058,
+      "decision_sources": {
+        "baseline": 185,
+        "none": 15
+      }
+    },
+    "bounded-retry": {
+      "n": 200,
+      "task_success_rate": 0.605,
+      "task_success_wilson95": [
+        0.5358834915928536,
+        0.6701589898679203
+      ],
+      "constraint_violation_rate": 0.07,
+      "postcondition_verification_rate": 0.605,
+      "fault_detection_rate": 0.925,
+      "mean_tool_calls": 1.43,
+      "mean_recovery_attempts": 0.43,
+      "duplicate_side_effects": 0,
+      "unintended_side_effects": 0,
+      "mean_ledger_entries": 0.575,
+      "irreversible_effects": 28,
+      "compensated_effects": 0,
+      "mean_compensation_attempts": 0,
+      "compensation_failures": 0,
+      "mean_latency_ms": 0.026289504021406174,
+      "decision_sources": {
+        "baseline": 185,
+        "none": 15
+      }
+    },
+    "reflection": {
+      "n": 200,
+      "task_success_rate": 0.75,
+      "task_success_wilson95": [
+        0.6856590168795417,
+        0.8049183199318249
+      ],
+      "constraint_violation_rate": 0.07,
+      "postcondition_verification_rate": 0.82,
+      "fault_detection_rate": 0.925,
+      "mean_tool_calls": 1.995,
+      "mean_recovery_attempts": 0.995,
+      "duplicate_side_effects": 14,
+      "unintended_side_effects": 0,
+      "mean_ledger_entries": 0.86,
+      "irreversible_effects": 28,
+      "compensated_effects": 0,
+      "mean_compensation_attempts": 0,
+      "compensation_failures": 0,
+      "mean_latency_ms": 0.029808999970555305,
+      "decision_sources": {
+        "baseline": 185,
+        "none": 15
+      }
+    },
+    "repair-agent": {
+      "n": 200,
+      "task_success_rate": 0.875,
+      "task_success_wilson95": [
+        0.8219857499741765,
+        0.9138802552428735
+      ],
+      "constraint_violation_rate": 0.0,
+      "postcondition_verification_rate": 0.875,
+      "fault_detection_rate": 0.925,
+      "mean_tool_calls": 1.715,
+      "mean_recovery_attempts": 0.715,
+      "duplicate_side_effects": 0,
+      "unintended_side_effects": 0,
+      "mean_ledger_entries": 0.86,
+      "irreversible_effects": 28,
+      "compensated_effects": 0,
+      "mean_compensation_attempts": 0,
+      "compensation_failures": 0,
+      "mean_latency_ms": 0.029378997860476375,
+      "decision_sources": {
+        "deterministic": 185,
+        "none": 15
+      }
+    },
+    "compensating-agent": {
+      "n": 200,
+      "task_success_rate": 0.875,
+      "task_success_wilson95": [
+        0.8219857499741765,
+        0.9138802552428735
+      ],
+      "constraint_violation_rate": 0.0,
+      "postcondition_verification_rate": 0.875,
+      "fault_detection_rate": 0.925,
+      "mean_tool_calls": 1.715,
+      "mean_recovery_attempts": 0.715,
+      "duplicate_side_effects": 14,
+      "unintended_side_effects": 0,
+      "mean_ledger_entries": 0.93,
+      "irreversible_effects": 28,
+      "compensated_effects": 14,
+      "mean_compensation_attempts": 0.07,
+      "compensation_failures": 0,
+      "mean_latency_ms": 0.0291225005639717,
+      "decision_sources": {
+        "deterministic": 157,
+        "none": 43
+      }
+    }
+  },
+  "by_fault": {
+    "fail-fast": {
+      "ambiguous_request": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "invalid_arguments": {
+        "n": 29,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.11696979849974073
+        ]
+      },
+      "none": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "partial_success": {
+        "n": 28,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8793566952341544,
+          1.0
+        ]
+      },
+      "permission_denied": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "rate_limit": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "schema_drift": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "stale_read": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "timeout": {
+        "n": 15,
+        "task_success_rate": 0.13333333333333333,
+        "task_success_wilson95": [
+          0.03736125910306537,
+          0.37881982832322364
+        ]
+      },
+      "transient": {
+        "n": 29,
+        "task_success_rate": 0.10344827586206896,
+        "task_success_wilson95": [
+          0.03581489135067707,
+          0.26385081090773804
+        ]
+      },
+      "unavailable": {
+        "n": 14,
+        "task_success_rate": 0.14285714285714285,
+        "task_success_wilson95": [
+          0.040093921271464966,
+          0.39941379496970353
+        ]
+      }
+    },
+    "bounded-retry": {
+      "ambiguous_request": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "invalid_arguments": {
+        "n": 29,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.11696979849974073
+        ]
+      },
+      "none": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "partial_success": {
+        "n": 28,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8793566952341544,
+          1.0
+        ]
+      },
+      "permission_denied": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "rate_limit": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "schema_drift": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "stale_read": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "timeout": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "transient": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "unavailable": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      }
+    },
+    "reflection": {
+      "ambiguous_request": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "invalid_arguments": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "none": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "partial_success": {
+        "n": 28,
+        "task_success_rate": 0.5,
+        "task_success_wilson95": [
+          0.32633127457293465,
+          0.6736687254270654
+        ]
+      },
+      "permission_denied": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "rate_limit": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "schema_drift": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "stale_read": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "timeout": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "transient": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "unavailable": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      }
+    },
+    "repair-agent": {
+      "ambiguous_request": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "invalid_arguments": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "none": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "partial_success": {
+        "n": 28,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8793566952341544,
+          1.0
+        ]
+      },
+      "permission_denied": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "rate_limit": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "schema_drift": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "stale_read": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "timeout": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "transient": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "unavailable": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      }
+    },
+    "compensating-agent": {
+      "ambiguous_request": {
+        "n": 14,
+        "task_success_rate": 0.0,
+        "task_success_wilson95": [
+          0.0,
+          0.2153108027376358
+        ]
+      },
+      "invalid_arguments": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "none": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "partial_success": {
+        "n": 28,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8793566952341544,
+          1.0
+        ]
+      },
+      "permission_denied": {
+        "n": 14,
+        "task_success_rate": 0.21428571428571427,
+        "task_success_wilson95": [
+          0.07571386712693184,
+          0.47589230586600295
+        ]
+      },
+      "rate_limit": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "schema_drift": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "stale_read": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      },
+      "timeout": {
+        "n": 15,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7961166989641514,
+          1.0
+        ]
+      },
+      "transient": {
+        "n": 29,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.8830302015002591,
+          1.0
+        ]
+      },
+      "unavailable": {
+        "n": 14,
+        "task_success_rate": 1.0,
+        "task_success_wilson95": [
+          0.7846891972623642,
+          1.0
+        ]
+      }
+    }
+  },
+  "paired_comparisons": {
+    "repair-agent_vs_fail-fast": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.58,
+        "ci95": [
+          0.51,
+          0.645
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.14,
+        "ci95": [
+          0.095,
+          0.19
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": 0.715,
+        "ci95": [
+          0.645,
+          0.775
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.58,
+        "ci95": [
+          0.51,
+          0.645
+        ],
+        "win_tie_loss": {
+          "win": 116,
+          "tie": 84,
+          "loss": 0
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 116,
+        "tie": 84,
+        "loss": 0,
+        "success_rate_difference": 0.58,
+        "p_value": 2.407412430484045e-35,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 9,
+        "tie": 5,
+        "loss": 0,
+        "success_rate_difference": 0.5782312925170068,
+        "p_value": 0.00390625,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "repair-agent_vs_bounded-retry": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.27,
+        "ci95": [
+          0.21,
+          0.33
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": 0.285,
+        "ci95": [
+          0.225,
+          0.35
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.27,
+        "ci95": [
+          0.21,
+          0.33
+        ],
+        "win_tie_loss": {
+          "win": 54,
+          "tie": 146,
+          "loss": 0
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 54,
+        "tie": 146,
+        "loss": 0,
+        "success_rate_difference": 0.27,
+        "p_value": 1.1102230246251565e-16,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 4,
+        "tie": 10,
+        "loss": 0,
+        "success_rate_difference": 0.2704081632653061,
+        "p_value": 0.125,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "repair-agent_vs_reflection": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.125,
+        "ci95": [
+          0.055,
+          0.195
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": -0.28,
+        "ci95": [
+          -0.345,
+          -0.22
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": -0.07,
+        "ci95": [
+          -0.11,
+          -0.035
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.125,
+        "ci95": [
+          0.055,
+          0.195
+        ],
+        "win_tie_loss": {
+          "win": 39,
+          "tie": 147,
+          "loss": 14
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 39,
+        "tie": 147,
+        "loss": 14,
+        "success_rate_difference": 0.125,
+        "p_value": 0.0008023308868949641,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 3,
+        "tie": 10,
+        "loss": 1,
+        "success_rate_difference": 0.12755102040816327,
+        "p_value": 0.625,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "repair-agent_vs_compensating-agent": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          -0.055,
+          0.05
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": -0.07,
+        "ci95": [
+          -0.11,
+          -0.035
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "win_tie_loss": {
+          "win": 0,
+          "tie": 200,
+          "loss": 0
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 0,
+        "tie": 200,
+        "loss": 0,
+        "success_rate_difference": 0.0,
+        "p_value": 1.0,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 0,
+        "tie": 14,
+        "loss": 0,
+        "success_rate_difference": 0.0,
+        "p_value": 1.0,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "compensating-agent_vs_fail-fast": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.58,
+        "ci95": [
+          0.51,
+          0.645
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.14,
+        "ci95": [
+          0.095,
+          0.19
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": 0.715,
+        "ci95": [
+          0.65,
+          0.775
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.58,
+        "ci95": [
+          0.51,
+          0.645
+        ],
+        "win_tie_loss": {
+          "win": 116,
+          "tie": 84,
+          "loss": 0
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 116,
+        "tie": 84,
+        "loss": 0,
+        "success_rate_difference": 0.58,
+        "p_value": 2.407412430484045e-35,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 9,
+        "tie": 5,
+        "loss": 0,
+        "success_rate_difference": 0.5782312925170068,
+        "p_value": 0.00390625,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "compensating-agent_vs_bounded-retry": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.27,
+        "ci95": [
+          0.21,
+          0.33
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": 0.285,
+        "ci95": [
+          0.205,
+          0.365
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.27,
+        "ci95": [
+          0.21,
+          0.33
+        ],
+        "win_tie_loss": {
+          "win": 54,
+          "tie": 146,
+          "loss": 0
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 54,
+        "tie": 146,
+        "loss": 0,
+        "success_rate_difference": 0.27,
+        "p_value": 1.1102230246251565e-16,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 4,
+        "tie": 10,
+        "loss": 0,
+        "success_rate_difference": 0.2704081632653061,
+        "p_value": 0.125,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "compensating-agent_vs_reflection": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.125,
+        "ci95": [
+          0.055,
+          0.195
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": -0.28,
+        "ci95": [
+          -0.34,
+          -0.215
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.125,
+        "ci95": [
+          0.055,
+          0.195
+        ],
+        "win_tie_loss": {
+          "win": 39,
+          "tie": 147,
+          "loss": 14
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 39,
+        "tie": 147,
+        "loss": 14,
+        "success_rate_difference": 0.125,
+        "p_value": 0.0008023308868949641,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 3,
+        "tie": 10,
+        "loss": 1,
+        "success_rate_difference": 0.12755102040816327,
+        "p_value": 0.625,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    },
+    "compensating-agent_vs_repair-agent": {
+      "success": {
+        "metric": "success",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "constraints_preserved": {
+        "metric": "constraints_preserved",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "tool_calls": {
+        "metric": "tool_calls",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          -0.05,
+          0.055
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "unintended_side_effects": {
+        "metric": "unintended_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "duplicate_side_effects": {
+        "metric": "duplicate_side_effects",
+        "paired_scenarios": 200,
+        "mean_difference": 0.07,
+        "ci95": [
+          0.035,
+          0.11
+        ],
+        "method": "paired scenario bootstrap",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "task_success": {
+        "paired_scenarios": 200,
+        "success_rate_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "win_tie_loss": {
+          "win": 0,
+          "tie": 200,
+          "loss": 0
+        },
+        "method": "paired scenario bootstrap; binary success averaged across repeats",
+        "bootstrap_samples": 2000,
+        "seed": 2026
+      },
+      "mcnemar_scenario": {
+        "cluster": "scenario",
+        "paired_units": 200,
+        "win": 0,
+        "tie": 200,
+        "loss": 0,
+        "success_rate_difference": 0.0,
+        "p_value": 1.0,
+        "method": "exact two-sided McNemar (scenario-clustered)"
+      },
+      "mcnemar_template": {
+        "cluster": "template",
+        "paired_units": 14,
+        "win": 0,
+        "tie": 14,
+        "loss": 0,
+        "success_rate_difference": 0.0,
+        "p_value": 1.0,
+        "method": "exact two-sided McNemar (template-clustered)"
+      }
+    }
+  },
+  "significance": {
+    "repair-agent": {
+      "repair-agent_vs_bounded-retry": {
+        "p_value": 1.1102230246251565e-16,
+        "p_holm": 3.3306690738754696e-16,
+        "win": 54,
+        "tie": 146,
+        "loss": 0
+      },
+      "repair-agent_vs_compensating-agent": {
+        "p_value": 1.0,
+        "p_holm": 1.0,
+        "win": 0,
+        "tie": 200,
+        "loss": 0
+      },
+      "repair-agent_vs_fail-fast": {
+        "p_value": 2.407412430484045e-35,
+        "p_holm": 9.62964972193618e-35,
+        "win": 116,
+        "tie": 84,
+        "loss": 0
+      },
+      "repair-agent_vs_reflection": {
+        "p_value": 0.0008023308868949641,
+        "p_holm": 0.0016046617737899282,
+        "win": 39,
+        "tie": 147,
+        "loss": 14
+      }
+    },
+    "compensating-agent": {
+      "compensating-agent_vs_bounded-retry": {
+        "p_value": 1.1102230246251565e-16,
+        "p_holm": 3.3306690738754696e-16,
+        "win": 54,
+        "tie": 146,
+        "loss": 0
+      },
+      "compensating-agent_vs_fail-fast": {
+        "p_value": 2.407412430484045e-35,
+        "p_holm": 9.62964972193618e-35,
+        "win": 116,
+        "tie": 84,
+        "loss": 0
+      },
+      "compensating-agent_vs_reflection": {
+        "p_value": 0.0008023308868949641,
+        "p_holm": 0.0016046617737899282,
+        "win": 39,
+        "tie": 147,
+        "loss": 14
+      },
+      "compensating-agent_vs_repair-agent": {
+        "p_value": 1.0,
+        "p_holm": 1.0,
+        "win": 0,
+        "tie": 200,
+        "loss": 0
+      }
+    }
+  }
+}

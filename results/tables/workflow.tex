@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Multi-step workflow recovery: task success against side-effect cost. ``Duplicate'' counts repeated writes caused by blind replay and ``overhead'' counts compensation actions issued by the strategy.}
+\label{tab:workflow}
+\begin{tabular}{lccccc}
+\toprule
+Strategy & Success (\%) & Consistency (\%) & Tool calls & Dup.\ effects & Comp.\ overhead \\
+\midrule
+No compensation & 66.7 & 66.7 & 4.00 & 60 & 0 \\
+Rollback & 100.0 & 100.0 & 3.83 & 0 & 90 \\
+Verify-resume & 100.0 & 100.0 & 3.50 & 0 & 0 \\
+REPAIR-AGENT & 100.0 & 100.0 & 3.50 & 0 & 0 \\
+Compensating agent & 100.0 & 100.0 & 3.83 & 0 & 60 \\
+\bottomrule
+\end{tabular}
+\end{table}

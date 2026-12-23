@@ -3,9 +3,9 @@ from .environment import SimulatedEnvironment
 from .models import RunResult, FaultType, Action
 from .policies import choose
 
-def run_scenario(scenario, policy, adapter=None):
+def run_scenario(scenario, policy, adapter=None, strict_schema=True):
     start=time.perf_counter()
-    env=SimulatedEnvironment(scenario)
+    env=SimulatedEnvironment(scenario, strict_schema=strict_schema)
     req=scenario.required_fields
     if scenario.domain=="crm":
         tool="update_crm"
@@ -26,7 +26,9 @@ def run_scenario(scenario, policy, adapter=None):
     compensation_attempts=compensation_failures=0
     detected=False
     recovery_action="none"
+    decision_source="none"
     error=""
+    deprecated_fields=set()
     while attempts<scenario.max_attempts+1:
         attempts+=1
         result=env.execute(tool,args)
@@ -53,9 +55,11 @@ def run_scenario(scenario, policy, adapter=None):
             recovery_action="irreversible_effect_unverified_abort"
             error="partial success produced an irreversible effect that did not satisfy postconditions"
             break
-        action,reason=choose(policy,fault,result.get("retryable",False),idempotent,
-                             attempts,scenario.max_attempts,adapter)
+        decision=choose(policy,fault,result.get("retryable",False),idempotent,
+                        attempts,scenario.max_attempts,adapter)
+        action,reason=decision
         recovery_action=action.value
+        decision_source=getattr(decision,"source","")
         if action in (Action.ABORT,Action.CLARIFY):
             error=reason
             break
@@ -68,10 +72,16 @@ def run_scenario(scenario, policy, adapter=None):
                 for old_name,new_name in result.get("field_map",{}).items():
                     if old_name in args:
                         args[new_name]=args.pop(old_name)
+                        # The pre-drift contract is gone: stop re-adding the old
+                        # field from the task record, otherwise the repair step is
+                        # undone on the next attempt and the drift is masked.
+                        deprecated_fields.add(old_name)
             if scenario.domain=="ticket":
                 args["priority"]=req["priority"]
             else:
-                args.update(req.get("fields",{}))
+                for field_name,field_value in req.get("fields",{}).items():
+                    if field_name not in deprecated_fields:
+                        args[field_name]=field_value
     verified=env.verify()
     if scenario.domain=="crm":
         customer=req.get("customer_id","customer_17")
@@ -94,4 +104,6 @@ def run_scenario(scenario, policy, adapter=None):
         ledger_entries=len(env.state.side_effect_ledger),
         irreversible_effects=sum(not x["reversible"] for x in env.state.side_effect_ledger),
         compensated_effects=sum(x["status"]=="compensated" for x in env.state.side_effect_ledger),
-        compensation_attempts=compensation_attempts,compensation_failures=compensation_failures)
+        compensation_attempts=compensation_attempts,compensation_failures=compensation_failures,
+        template_id=scenario.template_id or scenario.scenario_id,
+        fault=scenario.fault.value,domain=scenario.domain,decision_source=decision_source)

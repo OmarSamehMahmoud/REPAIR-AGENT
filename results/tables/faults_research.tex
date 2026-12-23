@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Task success rate (\%) by injected fault type. Column headers show the number of scenario variants per fault type. Every cell is deterministic, so the variation inside a column comes from the generated field values only.}
+\label{tab:faults}
+\begin{tabular}{lccccccccccc}
+\toprule
+Policy & \rotatebox{90}{ambiguous (14)} & \rotatebox{90}{invalid args (29)} & \rotatebox{90}{none (15)} & \rotatebox{90}{partial success (28)} & \rotatebox{90}{permission denied (14)} & \rotatebox{90}{rate limit (14)} & \rotatebox{90}{schema drift (14)} & \rotatebox{90}{stale read (14)} & \rotatebox{90}{timeout (15)} & \rotatebox{90}{transient (29)} & \rotatebox{90}{unavailable (14)} \\
+\midrule
+Fail-fast & 0 & 0 & 100 & 100 & 21 & 21 & 0 & 21 & 13 & 10 & 14 \\
+Bounded retry & 0 & 0 & 100 & 100 & 21 & 100 & 0 & 21 & 100 & 100 & 100 \\
+Reflection & 100 & 100 & 100 & 50 & 21 & 100 & 0 & 21 & 100 & 100 & 100 \\
+REPAIR-AGENT & 0 & 100 & 100 & 100 & 21 & 100 & 100 & 100 & 100 & 100 & 100 \\
+Compensating agent & 0 & 100 & 100 & 100 & 21 & 100 & 100 & 100 & 100 & 100 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}

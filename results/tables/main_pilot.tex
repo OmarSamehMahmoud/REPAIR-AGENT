@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Pilot suite: 14 fixed scenarios replayed five times per policy. Replays are identical, so the interval is a scenario-level Wilson interval, not a run-to-run variance estimate.}
+\label{tab:main-pilot}
+\begin{tabular}{lcccccc}
+\toprule
+Policy & Task success (\%) & 95\% CI & Constraint viol. (\%) & Postcond.\ verified (\%) & Tool calls & Dup.\ effects \\
+\midrule
+Fail-fast & 21.4 & [13.4, 32.4] & 14.3 & 21.4 & 1.00 & 0 \\
+Bounded retry & 57.1 & [45.5, 68.1] & 7.1 & 57.1 & 1.43 & 0 \\
+Reflection & 71.4 & [59.9, 80.7] & 7.1 & 78.6 & 1.86 & 5 \\
+REPAIR-AGENT & 85.7 & [75.7, 92.1] & 0.0 & 85.7 & 1.71 & 0 \\
+Compensating agent & 85.7 & [75.7, 92.1] & 0.0 & 85.7 & 1.71 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
