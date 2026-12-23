@@ -35,19 +35,43 @@ pdflatex main.tex
 pdflatex main.tex   # second pass: table/figure numbers and \ref values
 ```
 
-**Compilation is unverified.** No TeX distribution is installed in the environment where this
-scaffold was written; only the table fragments themselves (`results/tables/*.tex`) are checked,
-by regenerating them and reading the output. If `pdflatex` fails, the first suspects are the
-packages below and the `\graphicspath`/`\input` paths, which are relative to `paper/`.
+`pdflatex` is the canonical build and has **not** been run: no TeX distribution is installed
+where these artifacts were produced (a full scan of `C:`–`E:` found no `pdflatex`, `tectonic`
+or `latexmk`), and the network policy blocked CTAN mirrors, the MiKTeX installer and GitHub
+release assets, so none could be installed. `paper/main.pdf` in this repository is the
+fallback render described below.
+
+## Fallback renderer (no TeX)
+
+```powershell
+python scripts/render_paper_pdf.py --paper paper --out paper/main.pdf
+```
+
+The script inlines `results/tables/*.tex`, swaps each `fig_*.pdf` for its `fig_*.png` twin,
+parses the LaTeX with pandoc's LaTeX reader (MathML for the inline math) and prints the
+resulting HTML with headless Chrome or Edge; both executables are looked up on `PATH` and can
+be overridden with `--pandoc` / `--chrome`. (If pandoc is missing and only PyPI is reachable,
+`python -m pip download --no-deps pypandoc_binary` and unzip `pypandoc/files/pandoc.exe` from
+the wheel.) Current output: 11 A4 pages, 7 tables, 11 figures,
+`\ref`s resolved to the numbers LaTeX would print (Table 1–7, Figure 1–11, `§2` for the
+`\paragraph`-anchored label) and the appendix lettered `A`.
+
+What it does **not** reproduce: TeX page breaking and float placement (`[t]` is ignored, so a
+page can end early), rotated header cells (`\rotatebox` is flattened in the wide fault table),
+booktabs rule weights (approximated with CSS borders) and page numbers. Use it to read and
+check the prose and the artifacts; do not ship it. `tests/test_paper_render.py` pins the
+preprocessing (label resolution, appendix lettering, table inlining) so it cannot drift
+silently.
 
 ## Required packages
 
 | Package | Used for |
 | --- | --- |
 | `booktabs` | `\toprule` / `\midrule` / `\bottomrule` in every generated table |
-| `graphicx` | `\includegraphics`, `\graphicspath` (bundled with `graphics`) |
+| `graphicx` | `\includegraphics`, `\graphicspath`, `\rotatebox` in the fault table |
 | `amsmath` | `\mathrm` in the significance table header |
-| `rotating` | `sidewaystable`, only needed if a wide table is switched to landscape |
+| `rotating` | imported but unused: no table currently needs `sidewaystable` |
+| `hyperref` | link targets for the `\S\ref` cross-references |
 | `geometry` | page margins |
 
 The generated tables also use `\setlength{\tabcolsep}{...}` and `\scriptsize` locally, which
